@@ -1,46 +1,45 @@
-import { HugeiconsIcon } from "@hugeicons/react";
 import Reveal from "@/components/Reveal";
-import {
-  Dumbbell01Icon,
-  Clock01Icon,
-  GiftIcon,
-  Location01Icon,
-} from "@hugeicons/core-free-icons";
 
-// Believable, site tied facts instead of invented member counts. The
-// class count matches the weekly timetable (20 sessions a week), and
-// the hours, free first session and location match the rest of the
-// site. This is a sample site, so the strip is labelled as such below.
+// Bold charcoal band right after the hero, so the second section reads
+// nothing like a plain stats strip. The four facts are tied to the
+// site: the class count matches the weekly timetable (20 sessions a
+// week), and the hours, free first session and location match the
+// rest of the site. Sample labelled below.
 const stats = [
-  { icon: Dumbbell01Icon, value: "20", label: "Classes a week" },
-  { icon: Clock01Icon, value: "5am to 11pm", label: "Open Monday to Friday" },
-  { icon: GiftIcon, value: "Free", label: "First session for new members" },
-  { icon: Location01Icon, value: "Effurun, Warri", label: "On Refinery Road" },
+  { value: "20", unit: "classes", label: "Every week, morning and evening" },
+  { value: "5am", unit: "to 11pm", label: "Open Monday to Friday" },
+  { value: "Free", unit: "first session", label: "For every new member" },
+  { value: "Effurun", unit: "Warri", label: "On Refinery Road" },
 ];
 
 export default function TrustStrip() {
   return (
-    <section className="border-y border-gray/15 bg-offwhite">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+    <section className="border-y-4 border-red bg-charcoal text-offwhite">
+      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-x-0">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 80}>
-              <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
-              <HugeiconsIcon
-                icon={stat.icon}
-                size={28}
-                strokeWidth={1.75}
-                className="text-red"
-              />
-              <div className="mt-3 font-display text-3xl uppercase leading-[1.05] tracking-[0.02em] text-charcoal">
-                {stat.value}
-              </div>
-                <div className="mt-1 text-sm text-gray">{stat.label}</div>
+              <div
+                className={`h-full ${
+                  index > 0
+                    ? "lg:border-l lg:border-offwhite/15 lg:pl-8"
+                    : ""
+                } ${index % 2 === 1 ? "border-l border-offwhite/15 pl-6 lg:pl-8" : ""}`}
+              >
+                <div className="font-display text-5xl uppercase leading-none tracking-[0.02em] text-offwhite sm:text-6xl">
+                  {stat.value}
+                  <span className="ml-2 align-baseline text-xl text-red sm:text-2xl">
+                    {stat.unit}
+                  </span>
+                </div>
+                <div className="mt-3 max-w-[12rem] text-sm leading-relaxed text-offwhite/60">
+                  {stat.label}
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
-        <p className="mt-10 text-center text-xs text-gray sm:text-left">
+        <p className="mt-12 text-xs text-offwhite/40">
           Sample details for this preview. Your gym&apos;s real classes,
           hours and offers go here.
         </p>

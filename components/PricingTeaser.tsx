@@ -33,10 +33,12 @@ export default function PricingTeaser() {
                   : "bg-offwhite text-charcoal"
               }`}
             >
-              {plan.featured && (
-                <span className="absolute -top-3 left-7 bg-charcoal px-3 py-1 text-xs font-semibold uppercase tracking-wide text-offwhite">
+              {plan.featured ? (
+                <span className="mb-5 inline-flex h-6 items-center self-start bg-charcoal px-3 text-xs font-semibold uppercase tracking-wide text-offwhite">
                   Most chosen
                 </span>
+              ) : (
+                <span aria-hidden="true" className="mb-5 h-6" />
               )}
               <h3 className="font-display text-[1.7rem] uppercase leading-[1.05] tracking-[0.02em]">{plan.name}</h3>
               <p
