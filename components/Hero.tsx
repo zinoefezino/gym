@@ -26,13 +26,13 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="btn-punch inline-flex h-12 items-center bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+              className="btn-punch inline-flex h-12 items-center rounded-xl border-2 border-offwhite bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
             >
               Book your free first session
             </Link>
             <Link
               href="/classes"
-              className="btn-punch inline-flex h-12 items-center border border-offwhite/30 px-7 text-sm font-semibold text-offwhite transition-colors hover:border-offwhite"
+              className="btn-punch inline-flex h-12 items-center rounded-xl border-2 border-offwhite px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-offwhite/10"
             >
               See the classes
             </Link>

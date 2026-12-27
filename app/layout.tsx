@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Manrope } from "next/font/google";
 import Header from "@/components/Header";
+import SampleBar from "@/components/SampleBar";
 import Footer from "@/components/Footer";
 import PreviewBranding from "@/components/PreviewBranding";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{`.reveal{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>
         <PreviewBranding />
+        <SampleBar />
         <Header />
         {children}
         <Footer />

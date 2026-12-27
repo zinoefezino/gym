@@ -59,7 +59,7 @@ export default function TrainersPage() {
         </h2>
         <Link
           href="/contact"
-          className="btn-punch inline-flex h-12 items-center justify-center bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+          className="btn-punch inline-flex h-12 items-center justify-center rounded-xl border-2 border-offwhite bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
         >
           Talk to a coach
         </Link>

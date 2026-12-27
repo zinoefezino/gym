@@ -87,7 +87,7 @@ export default function Reviews() {
                     key={t.name}
                     onClick={() => setActive(i)}
                     aria-label={`Show testimonial from ${t.name}`}
-                    className={`h-1.5 transition-all ${
+                    className={`h-1.5 rounded-full transition-all ${
                       i === active
                         ? "w-9 bg-red"
                         : "w-2.5 bg-offwhite/15 hover:bg-offwhite/25"

@@ -38,10 +38,28 @@ export default function TrustStrip() {
   return (
     <section className="border-b border-charcoal/10 bg-offwhite text-charcoal">
       <div className="mx-auto max-w-7xl px-6 py-10 lg:px-10 lg:py-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-charcoal/10">
+        {/* Divider lines demarcate the four stats: a cross between the
+            two columns and two rows on mobile, vertical lines between
+            the four columns on desktop. Padding lives inside each cell
+            so the lines meet cleanly. */}
+        <div className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 80}>
-              <div className="min-w-0 lg:px-8 lg:first:pl-0">
+              <div
+                className={`h-full min-w-0 border-charcoal/30 ${
+                  index % 2 === 0
+                    ? "border-r pr-5 lg:pr-8"
+                    : "pl-5 lg:pl-8"
+                } ${
+                  index < 2
+                    ? "border-b pb-6 lg:border-b-0 lg:pb-0"
+                    : "pt-6 lg:pt-0"
+                } ${index === 1 ? "lg:border-r lg:pr-8" : ""} ${
+                  index === 2 ? "lg:pl-8" : ""
+                } ${index === 0 ? "lg:pl-0" : ""} ${
+                  index === 3 ? "lg:pr-0" : ""
+                }`}
+              >
                 <HugeiconsIcon
                   icon={stat.icon}
                   size={22}

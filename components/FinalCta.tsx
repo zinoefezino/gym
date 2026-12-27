@@ -16,7 +16,7 @@ export default function FinalCta() {
         </p>
         <Link
           href="/contact"
-          className="btn-punch mt-9 inline-flex h-12 items-center bg-offwhite px-8 text-sm font-semibold text-charcoal transition-colors hover:bg-offwhite/85"
+          className="btn-punch mt-9 inline-flex h-12 items-center rounded-xl border-2 border-charcoal bg-offwhite px-8 text-sm font-semibold text-charcoal transition-colors hover:bg-offwhite/85"
         >
             Book your free first session
           </Link>

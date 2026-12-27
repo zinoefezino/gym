@@ -81,10 +81,10 @@ export default function PricingTeaser() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn-punch mt-8 flex h-12 items-center justify-center text-sm font-semibold transition-colors ${
+                className={`btn-punch mt-8 flex h-12 items-center justify-center rounded-xl border-2 text-sm font-semibold transition-colors ${
                   plan.featured
-                    ? "bg-charcoal text-offwhite hover:bg-charcoal/80"
-                    : "bg-offwhite text-charcoal hover:bg-offwhite/85"
+                    ? "border-offwhite bg-charcoal text-offwhite hover:bg-charcoal/80"
+                    : "border-charcoal bg-offwhite text-charcoal hover:bg-charcoal hover:text-offwhite"
                 }`}
               >
                   {plan.action}
