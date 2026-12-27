@@ -29,7 +29,7 @@ export default function PricingTeaser() {
               <div
                 className={`card-lift relative flex h-full flex-col border border-charcoal/20 p-7 sm:border-0 sm:p-9 ${
                 plan.featured
-                  ? "bg-red text-offwhite"
+                  ? "z-10 bg-red text-offwhite"
                   : "bg-offwhite text-charcoal"
               }`}
             >
