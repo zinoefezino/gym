@@ -20,7 +20,7 @@ export default function ClassesPage() {
           </p>
           <Link
             href="/contact"
-            className="btn-punch mt-9 inline-flex h-12 items-center rounded-xl border-2 border-offwhite bg-red px-7 text-sm font-semibold transition-colors hover:bg-red-dim"
+            className="btn-punch mt-9 inline-flex h-12 items-center rounded-xl border-2 border-red bg-red px-7 text-sm font-semibold transition-colors hover:border-red-dim hover:bg-red-dim"
           >
             Book your free first session
           </Link>
@@ -72,7 +72,7 @@ export default function ClassesPage() {
                   </p>
                   <Link
                     href="/contact"
-                    className="btn-punch mt-7 inline-flex h-11 items-center rounded-xl border-2 border-red bg-charcoal px-5 text-sm font-bold text-offwhite transition-colors hover:border-charcoal hover:bg-red"
+                    className="btn-punch mt-7 inline-flex h-11 items-center rounded-xl border-2 border-charcoal bg-charcoal px-5 text-sm font-bold text-offwhite transition-colors hover:border-red hover:bg-red"
                   >
                       Reserve a spot
                     </Link>
@@ -89,7 +89,7 @@ export default function ClassesPage() {
               </p>
               <Link
                 href="/contact"
-                className="btn-punch mt-7 inline-flex h-11 w-fit items-center rounded-xl border-2 border-charcoal bg-offwhite px-5 text-sm font-bold text-charcoal transition-colors hover:bg-offwhite/85"
+                className="btn-punch mt-7 inline-flex h-11 w-fit items-center rounded-xl border-2 border-offwhite bg-offwhite px-5 text-sm font-bold text-charcoal transition-colors hover:bg-offwhite/85"
               >
                   Book your free first session
                 </Link>

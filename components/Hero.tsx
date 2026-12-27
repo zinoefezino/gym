@@ -26,7 +26,7 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="btn-punch inline-flex h-12 items-center rounded-xl border-2 border-offwhite bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+              className="btn-punch inline-flex h-12 items-center rounded-xl border-2 border-red bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:border-red-dim hover:bg-red-dim"
             >
               Book your free first session
             </Link>
