@@ -78,7 +78,13 @@ h2 {
   transform: translateY(24px);
 }
 .reveal-image {
-  clip-path: inset(0 0 100% 0);
+  /* Leave a sliver unclipped: clip-path counts towards the
+     IntersectionObserver ratio, so inset(0 0 100% 0) made the ratio
+     0 forever and image reveals (class cards, trainers, final CTA
+     photo) never triggered and stayed invisible. 22% unclipped is
+     safely above the observer's 0.12 threshold. Clip-path stays on
+     this image variant only, so the pricing badge is never clipped. */
+  clip-path: inset(0 0 78% 0);
   transform: translateY(24px);
 }
 .reveal-image img {

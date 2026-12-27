@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 
 export default function Hero() {
   return (
@@ -32,9 +34,10 @@ export default function Hero() {
             </Link>
             <Link
               href="/classes"
-              className="btn-punch inline-flex h-12 items-center rounded-xl border-2 border-offwhite px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-offwhite/10"
+              className="btn-punch inline-flex h-12 items-center gap-2 rounded-xl border-2 border-offwhite bg-transparent px-7 text-sm font-semibold text-offwhite transition-colors hover:border-red"
             >
               See the classes
+              <HugeiconsIcon icon={ArrowRight02Icon} size={18} strokeWidth={2} className="shrink-0 text-red" />
             </Link>
           </div>
         </div>

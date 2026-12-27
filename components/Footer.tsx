@@ -1,4 +1,5 @@
 // components/Footer.tsx
+import Image from "next/image";
 import Link from "next/link";
 import { SITE, WHATSAPP_URL } from "@/lib/site";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -25,33 +26,37 @@ const socials = [
   { href: "#", icon: TiktokIcon, label: "TikTok (sample link)" },
 ];
 
+// Plain footer for the links, contact details and copyright line,
+// then one last strip at the very bottom: the business name set huge
+// over a photo of the gym floor. The photo and its readable overlay
+// cover that bottom strip only, never the whole footer.
 export default function Footer() {
   return (
-    <footer className="bg-charcoal">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+    <footer className="bg-charcoal text-offwhite">
+      <div className="mx-auto max-w-7xl px-6 pb-10 pt-16 lg:px-10 lg:pt-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link
               href="/"
-              className="font-display text-2xl font-extrabold leading-none tracking-tight sm:text-[1.7rem] text-offwhite"
+              className="font-display text-2xl font-extrabold leading-none tracking-tight text-offwhite sm:text-[1.7rem]"
             >
               Gym Fitness<span className="text-red">.</span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm text-gray">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-offwhite/70">
               Gym Fitness in Effurun, Warri, real coaching, honest
               programming, and a floor that pushes you further every session.
             </p>
-            <div className="mt-6 flex items-center gap-4">
+            <div className="mt-6 flex items-center gap-3">
               {socials.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="text-offwhite/70 transition-colors hover:text-offwhite"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-offwhite/30 bg-transparent text-offwhite/80 transition-colors hover:border-red hover:text-offwhite"
                 >
                   <HugeiconsIcon
                     icon={social.icon}
-                    size={20}
+                    size={18}
                     strokeWidth={1.75}
                   />
                 </a>
@@ -60,15 +65,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-offwhite/50">
-              Navigate
-            </h3>
+            <h3 className="text-sm font-semibold text-offwhite">Navigate</h3>
             <ul className="mt-4 space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-offwhite/80 transition-colors hover:text-offwhite"
+                    className="text-sm text-offwhite/75 transition-colors hover:text-offwhite"
                   >
                     {link.label}
                   </Link>
@@ -78,10 +81,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-offwhite/50">
-              Hours
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-offwhite/80">
+            <h3 className="text-sm font-semibold text-offwhite">Hours</h3>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-offwhite/75">
               <li>{SITE.hoursWeekday}</li>
               <li>{SITE.hoursWeekend}</li>
               <li>Free secure parking · Generator backup</li>
@@ -89,16 +90,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-offwhite/50">
-              Contact
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm text-offwhite/80">
-              <li className="flex items-center gap-2">
+            <h3 className="text-sm font-semibold text-offwhite">Contact</h3>
+            <ul className="mt-4 space-y-3 text-sm text-offwhite/75">
+              <li className="flex items-start gap-2 leading-relaxed">
                 <HugeiconsIcon
                   icon={Location01Icon}
                   size={18}
                   strokeWidth={1.75}
-                  className="shrink-0 text-red"
+                  className="mt-0.5 shrink-0 text-red"
                 />
                 {SITE.address}
               </li>
@@ -109,21 +108,24 @@ export default function Footer() {
                   strokeWidth={1.75}
                   className="shrink-0 text-red"
                 />
-                <a href={SITE.phoneHref} className="transition-colors hover:text-offwhite">
+                <a
+                  href={SITE.phoneHref}
+                  className="transition-colors hover:text-offwhite"
+                >
                   {SITE.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-center gap-2">
+              <li>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Chat with us on WhatsApp"
-                  className="transition-colors hover:text-offwhite"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-offwhite/30 bg-transparent transition-colors hover:border-red"
                 >
                   <HugeiconsIcon
                     icon={WhatsappIcon}
-                    size={20}
+                    size={19}
                     strokeWidth={1.75}
                     className="shrink-0 text-red"
                   />
@@ -133,12 +135,46 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-gray/20 pt-8 text-sm text-gray sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-offwhite/20 pt-7 text-sm text-offwhite/60 sm:flex-row">
           <p>
             © {new Date().getFullYear()} Gym Fitness, Effurun, Warri. All
             rights reserved.
           </p>
           <p>Sample website. Details shown are examples.</p>
+        </div>
+
+      </div>
+
+      {/* Bottom strip only: photo background under the huge name,
+          below the copyright line. Sized with vw so the name spans
+          the container at every width without overflowing it, 360px
+          phones included. Extra bottom padding on mobile keeps the
+          floating WhatsApp button off the name. */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0" aria-hidden="true">
+          <Image
+            src="/hero2.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+        <div
+          className="pointer-events-none absolute inset-0 bg-charcoal/65"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-charcoal/85 via-charcoal/30 to-charcoal/85"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pb-24 pt-10 lg:px-10 lg:pb-12 lg:pt-14">
+          <div
+            aria-hidden="true"
+            className="select-none whitespace-nowrap text-center font-display text-[clamp(2.6rem,10.8vw,10rem)] font-extrabold leading-[0.95] tracking-tight text-offwhite"
+          >
+            Gym Fitness<span className="text-red">.</span>
+          </div>
         </div>
       </div>
     </footer>
