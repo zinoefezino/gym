@@ -3,8 +3,8 @@
 /**
  * PreviewBranding — drop-in for each Zee Web Studio concept/sample site
  * (school, solar, gym, hotel). Lets zeewebstudio.com rebrand this live
- * site inside its preview frame: business name, city and brand colour
- * change on the real website, with no reload.
+ * site inside its preview frame: business name, city, brand colour
+ * and font change on the real website, with no reload.
  *
  * SETUP (per concept site — 3 steps, see README.md):
  *   1. Copy this file into the project (e.g. components/PreviewBranding.tsx)
@@ -15,8 +15,9 @@
  *
  * How it works:
  *   - Branding arrives as URL params on load
- *     (?name=PowerHouse+Gym&city=Warri&color=%23c6873a) and then as
- *     postMessage { type: "zee-preview", name, city, color } from
+ *     (?name=PowerHouse+Gym&city=Warri&color=%23c6873a&font=Inter)
+ *     and then as postMessage
+ *     { type: "zee-preview", name, city, color, font } from
  *     zeewebstudio.com on every change. Only zeewebstudio.com (plus
  *     localhost / Vercel previews for testing) is accepted.
  *   - Name/city: every text occurrence of CONFIG.originalNames /
@@ -28,6 +29,10 @@
  *     visitor's colour. CSS variables are also set on <html>:
  *     --preview-brand, --preview-brand-dark, --preview-brand-soft,
  *     --preview-on-brand.
+ *   - Font: only Inter, Plus Jakarta Sans, Playfair Display and
+ *     Archivo are accepted. The chosen family is loaded from Google
+ *     Fonts and applied to headings and body; an empty, missing or
+ *     invalid font removes the override and restores the site default.
  *   - On mount it posts { type: "zee-preview-ready" } to the parent so
  *     zeewebstudio.com can answer with the current branding.
  */
@@ -51,7 +56,7 @@ const CONFIG = {
 
 import { useEffect } from "react";
 
-type Branding = { name: string; city: string; color: string };
+type Branding = { name: string; city: string; color: string; font: string };
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.zeewebstudio.com",
@@ -86,16 +91,36 @@ function clean(value: unknown, maxLength: number): string {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+// The only font families the customiser may switch this site to.
+// Keys are lower-cased for matching; values are the canonical family
+// name plus its generic fallback.
+const ALLOWED_FONTS: Record<string, { family: string; fallback: string }> = {
+  inter: { family: "Inter", fallback: "system-ui, sans-serif" },
+  "plus jakarta sans": {
+    family: "Plus Jakarta Sans",
+    fallback: "system-ui, sans-serif",
+  },
+  "playfair display": { family: "Playfair Display", fallback: "Georgia, serif" },
+  archivo: { family: "Archivo", fallback: "system-ui, sans-serif" },
+};
+
+function parseFont(value: unknown): string {
+  const key = clean(value, 40).replace(/\s+/g, " ").toLowerCase();
+  return ALLOWED_FONTS[key]?.family ?? "";
+}
+
 function parseBranding(raw: {
   name?: unknown;
   city?: unknown;
   color?: unknown;
+  font?: unknown;
 }): Branding {
   const color = clean(raw.color, 7);
   return {
     name: clean(raw.name, 80),
     city: clean(raw.city, 60),
     color: HEX.test(color) ? color.toLowerCase() : "",
+    font: parseFont(raw.font),
   };
 }
 
@@ -140,9 +165,70 @@ const HELPER_CSS = `
 [data-preview-brand-border]{border-color:var(--preview-brand)!important}
 `;
 
+const FONT_LINK_ID = "zee-preview-font";
+const FONT_STYLE_ID = "zee-preview-font-override";
+// This site's fonts come from next/font variables on <html>
+// (--font-archivo for headings / .font-display, --font-manrope for
+// body / .font-sans, wired up in app/layout.tsx + app/globals.css).
+// Overriding those variables inline on <html> beats the next/font
+// classes, and the injected rules below cover elements that set a
+// family directly. Long words still wrap and the root clips
+// horizontal overflow (globals.css), so a wider preview font cannot
+// push the page sideways on a 360px phone.
+const FONT_CSS = `
+body,h1,h2,h3,h4,h5,h6,p,a,span,li,td,th,label,input,select,textarea,button,.font-sans,.font-display{font-family:var(--preview-font)!important;overflow-wrap:break-word}
+`;
+
+function applyFont(font: string) {
+  const root = document.documentElement;
+  const link = document.getElementById(FONT_LINK_ID);
+  const style = document.getElementById(FONT_STYLE_ID);
+  const allowed = ALLOWED_FONTS[font.toLowerCase()];
+  if (!font || !allowed) {
+    // Empty/missing/invalid: restore the site default font.
+    link?.remove();
+    style?.remove();
+    for (const name of [
+      "--preview-font",
+      "--font-archivo",
+      "--font-manrope",
+      "--font-sans",
+      "--font-display",
+    ]) {
+      root.style.removeProperty(name);
+    }
+    return;
+  }
+  const stack = `'${allowed.family}', ${allowed.fallback}`;
+  const href =
+    "https://fonts.googleapis.com/css2?family=" +
+    allowed.family.replace(/ /g, "+") +
+    ":wght@400;500;600;700;800&display=swap";
+  if (link instanceof HTMLLinkElement) {
+    if (link.href !== href) link.href = href;
+  } else {
+    const next = document.createElement("link");
+    next.id = FONT_LINK_ID;
+    next.rel = "stylesheet";
+    next.href = href;
+    document.head.appendChild(next);
+  }
+  if (!style) {
+    const next = document.createElement("style");
+    next.id = FONT_STYLE_ID;
+    next.textContent = FONT_CSS;
+    document.head.appendChild(next);
+  }
+  root.style.setProperty("--preview-font", stack);
+  root.style.setProperty("--font-archivo", stack);
+  root.style.setProperty("--font-manrope", stack);
+  root.style.setProperty("--font-sans", stack);
+  root.style.setProperty("--font-display", stack);
+}
+
 export default function PreviewBranding() {
   useEffect(() => {
-    let current: Branding = { name: "", city: "", color: "" };
+    let current: Branding = { name: "", city: "", color: "", font: "" };
     let applying = false;
     const originalTitle = document.title;
     // Original text of every text node we have touched, so a new
@@ -256,6 +342,7 @@ export default function PreviewBranding() {
       try {
         if (branding.color) tagAccentElements();
         applyText(branding);
+        applyFont(branding.font);
 
         const root = document.documentElement;
         if (branding.color) {
@@ -288,6 +375,7 @@ export default function PreviewBranding() {
         name: params.get("name") ?? undefined,
         city: params.get("city") ?? undefined,
         color: params.get("color") ?? undefined,
+        font: params.get("font") ?? undefined,
       }),
     );
 
@@ -305,7 +393,7 @@ export default function PreviewBranding() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const observer = new MutationObserver(() => {
       if (applying) return;
-      if (!current.name && !current.city && !current.color) return;
+      if (!current.name && !current.city && !current.color && !current.font) return;
       clearTimeout(timer);
       timer = setTimeout(() => apply(current), 120);
     });
@@ -319,6 +407,7 @@ export default function PreviewBranding() {
     }
 
     return () => {
+      applyFont("");
       window.removeEventListener("message", onMessage);
       observer.disconnect();
       clearTimeout(timer);
