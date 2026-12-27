@@ -83,8 +83,8 @@ export default function PricingTeaser() {
                 rel="noopener noreferrer"
                 className={`btn-punch mt-8 flex h-12 items-center justify-center rounded-xl border-2 text-sm font-semibold transition-colors ${
                   plan.featured
-                    ? "border-offwhite bg-charcoal text-offwhite hover:bg-charcoal/80"
-                    : "border-charcoal bg-offwhite text-charcoal hover:bg-charcoal hover:text-offwhite"
+                    ? "border-charcoal bg-charcoal text-offwhite hover:border-charcoal/80 hover:bg-charcoal/80"
+                    : "border-offwhite bg-offwhite text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-offwhite"
                 }`}
               >
                   {plan.action}

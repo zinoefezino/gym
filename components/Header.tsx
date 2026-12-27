@@ -45,7 +45,7 @@ export default function Header() {
         <div className="hidden lg:block">
           <Link
             href="/pricing"
-            className="btn-punch inline-flex h-11 items-center rounded-xl border-2 border-offwhite bg-red px-6 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+            className="btn-punch inline-flex h-11 items-center rounded-xl border-2 border-red bg-red px-6 text-sm font-semibold text-offwhite transition-colors hover:border-red-dim hover:bg-red-dim"
           >
             Join now
           </Link>
@@ -84,7 +84,7 @@ export default function Header() {
           <Link
             href="/pricing"
             onClick={() => setOpen(false)}
-            className="btn-punch mt-6 flex h-12 w-full items-center justify-center rounded-xl border-2 border-offwhite bg-red text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+            className="btn-punch mt-6 flex h-12 w-full items-center justify-center rounded-xl border-2 border-red bg-red text-sm font-semibold text-offwhite transition-colors hover:border-red-dim hover:bg-red-dim"
           >
             Join now
           </Link>

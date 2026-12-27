@@ -79,8 +79,8 @@ export default function PricingPage() {
                   rel="noopener noreferrer"
                   className={`btn-punch mt-10 flex h-12 items-center justify-center rounded-xl border-2 text-sm font-semibold transition-colors ${
                     plan.featured
-                      ? "border-offwhite bg-charcoal text-offwhite hover:bg-charcoal/80"
-                      : "border-red bg-offwhite text-charcoal hover:bg-offwhite/85"
+                      ? "border-charcoal bg-charcoal text-offwhite hover:border-charcoal/80 hover:bg-charcoal/80"
+                      : "border-offwhite bg-offwhite text-charcoal hover:border-offwhite/85 hover:bg-offwhite/85"
                   }`}
                 >
                     {plan.action}

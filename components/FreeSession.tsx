@@ -88,7 +88,7 @@ export default function FreeSession() {
           </label>
           <button
             type="submit"
-            className="btn-punch mt-8 h-12 w-full rounded-xl border-2 border-charcoal bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim sm:w-auto"
+            className="btn-punch mt-8 h-12 w-full rounded-xl border-2 border-red bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:border-red-dim hover:bg-red-dim sm:w-auto"
           >
             Book my free session
           </button>
