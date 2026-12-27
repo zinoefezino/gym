@@ -34,7 +34,7 @@ export default function Reviews() {
     <section className="bg-offwhite">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
         <div className="max-w-2xl">
-          <h2 className="mt-3 text-3xl tracking-[0.015em] text-charcoal sm:text-4xl">
+          <h2 className="mt-3 text-3xl tracking-tight text-charcoal sm:text-4xl">
             What members in Warri are saying
           </h2>
         </div>

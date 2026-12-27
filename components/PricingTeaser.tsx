@@ -11,7 +11,7 @@ export default function PricingTeaser() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
-            <h2 className="mt-4 max-w-md text-3xl leading-[1.08] tracking-[0.015em] sm:text-5xl">
+            <h2 className="mt-4 max-w-md text-3xl leading-[1.08] tracking-tight sm:text-5xl">
               Membership plans and prices in naira
             </h2>
           </div>
@@ -40,7 +40,7 @@ export default function PricingTeaser() {
               ) : (
                 <span aria-hidden="true" className="mb-5 h-6" />
               )}
-              <h3 className="font-display text-[1.7rem] uppercase leading-[1.05] tracking-[0.02em]">{plan.name}</h3>
+              <h3 className="font-display text-[1.7rem] font-extrabold leading-[1.05] tracking-tight">{plan.name}</h3>
               <p
                 className={`mt-3 min-h-12 text-sm leading-relaxed ${
                   plan.featured ? "text-offwhite/80" : "text-charcoal/60"
@@ -48,8 +48,8 @@ export default function PricingTeaser() {
               >
                 {plan.description}
               </p>
-              <div className="mt-4 flex items-baseline gap-2">
-                <span className="whitespace-nowrap text-4xl font-bold">{plan.price}</span>
+              <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="break-words text-4xl font-bold">{plan.price}</span>
                 <span
                   className={plan.featured ? "text-offwhite/80" : "text-gray"}
                 >

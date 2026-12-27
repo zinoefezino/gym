@@ -39,7 +39,7 @@ export default function WeeklyTimetable() {
     <section className="border-t border-offwhite/10 bg-charcoal px-6 py-24 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-md text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-4xl">
+          <h2 className="max-w-md text-3xl leading-[1.08] tracking-tight text-offwhite sm:text-4xl">
             Your week at Gym Fitness
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-offwhite/65">
@@ -54,7 +54,7 @@ export default function WeeklyTimetable() {
             return (
               <Reveal key={day.key} delay={index * 60}>
                 <div
-                  className={`h-full p-5 ${isToday ? "bg-red text-offwhite" : "bg-charcoal text-offwhite"}`}
+                  className={`h-full min-w-0 break-words p-5 ${isToday ? "bg-red text-offwhite" : "bg-charcoal text-offwhite"}`}
                 >
                 <h3 className="flex items-center justify-between text-sm font-bold uppercase tracking-wide">
                   {day.label}

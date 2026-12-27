@@ -12,7 +12,7 @@ export default function ClassPreviews() {
     <section className="bg-charcoal px-6 py-24 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-md text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-4xl">
+          <h2 className="max-w-md text-3xl leading-[1.08] tracking-tight text-offwhite sm:text-4xl">
             Classes in Effurun, Warri, mornings and after work
           </h2>
           <Link
@@ -40,7 +40,7 @@ export default function ClassPreviews() {
               />
               <div className="absolute inset-0 bg-linear-to-t from-charcoal via-charcoal/40 to-transparent" />
               <div className="relative z-10 p-6">
-                <h3 className="font-display text-2xl uppercase leading-[1.05] tracking-[0.02em] text-offwhite">{item.name}</h3>
+                <h3 className="font-display text-2xl font-extrabold leading-[1.05] tracking-tight text-offwhite">{item.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-red">{item.time}</p>
                   <p className="mt-2 text-sm text-offwhite/70">{item.detail}</p>
                 </div>

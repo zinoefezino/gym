@@ -15,26 +15,45 @@
   --color-red: var(--color-red);
   --color-red-dim: var(--color-red-dim);
   --color-gray: var(--color-gray);
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-anton);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-archivo);
+}
+
+/* Nothing shakes sideways on mobile: clip any stray horizontal
+   overflow at the root, keep media inside its container, and let
+   grid items shrink instead of pushing the page wider. */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   background: var(--color-charcoal);
   color: var(--color-offwhite);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-manrope), system-ui, sans-serif;
 }
 
-/* Display headings: Anton, uppercase. Anton ships in one weight, so
-   headings carry no font-bold (that would fake a heavier cut), and the
-   slight positive tracking keeps the condensed caps readable. Small
-   subheads (footer labels, FAQ questions, timetable days) stay Inter. */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+/* Display headings: Archivo extra bold, normal case so nothing
+   shouts, tight tracking. Small subheads (footer labels, FAQ
+   questions, timetable days) stay Manrope. Long words wrap instead
+   of pushing past the edge of a phone screen. */
 h1,
 h2 {
-  font-family: var(--font-anton), var(--font-inter), sans-serif;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
+  font-family: var(--font-archivo), var(--font-manrope), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
 
 /* Motion: cards, images, containers and buttons only. Text and
@@ -50,11 +69,13 @@ h2 {
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
+/* Vertical movement only, so reveals can never push the page
+   sideways or make it shake on mobile. */
 .reveal-up {
-  transform: translateY(40px) scale(0.98);
+  transform: translateY(32px);
 }
 .reveal-scale {
-  transform: translateY(24px) scale(0.94);
+  transform: translateY(24px);
 }
 .reveal-image {
   clip-path: inset(0 0 100% 0);

@@ -10,7 +10,7 @@ export default function ClassesPage() {
     <main className="bg-charcoal text-offwhite">
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:px-10 lg:py-28">
         <div>
-          <h1 className="max-w-2xl text-5xl leading-[1.05] tracking-[0.015em] sm:text-7xl">
+          <h1 className="max-w-2xl text-5xl leading-[1.05] tracking-tight sm:text-7xl">
             Class timetable, mornings and after work
           </h1>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-offwhite/65">
@@ -42,7 +42,7 @@ export default function ClassesPage() {
       <section className="bg-offwhite px-6 py-20 text-charcoal lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-xl text-4xl leading-[1.08] tracking-[0.015em] sm:text-5xl">
+            <h2 className="max-w-xl text-4xl leading-[1.08] tracking-tight sm:text-5xl">
               Five class types, 20 sessions every week
             </h2>
             <p className="max-w-sm text-base leading-relaxed text-charcoal/60">
@@ -63,7 +63,7 @@ export default function ClassesPage() {
                   />
                 </div>
                 <div className="p-7 sm:p-9">
-                  <h3 className="font-display text-[1.7rem] uppercase leading-[1.05] tracking-[0.02em]">{item.name}</h3>
+                  <h3 className="font-display text-[1.7rem] font-extrabold leading-[1.05] tracking-tight">{item.name}</h3>
                   <p className="mt-3 text-sm font-semibold text-red">
                     {item.time}
                   </p>
@@ -82,7 +82,7 @@ export default function ClassesPage() {
             ))}
             <Reveal delay={classes.length * 80}>
               <article className="card-lift flex h-full flex-col justify-center bg-red p-7 text-offwhite sm:p-9">
-              <h3 className="font-display text-[1.7rem] uppercase leading-[1.05] tracking-[0.02em]">Not sure where to start?</h3>
+              <h3 className="font-display text-[1.7rem] font-extrabold leading-[1.05] tracking-tight">Not sure where to start?</h3>
               <p className="mt-3 leading-relaxed text-offwhite/85">
                 Your first session is free. Tell us your goal and a coach will
                 put you in the right class.

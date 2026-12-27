@@ -7,7 +7,7 @@ export default function FinalCta() {
     <section className="bg-red px-6 py-9 text-center shadow-[inset_0_18px_35px_-25px_var(--color-charcoal)] sm:px-16">
       <Reveal variant="scale">
         <div className="mx-auto flex max-w-7xl flex-col items-center">
-        <h2 className="text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-5xl">
+        <h2 className="text-3xl leading-[1.08] tracking-tight text-offwhite sm:text-5xl">
           Stop planning. Start training.
         </h2>
         <p className="mt-5 max-w-xl text-lg text-offwhite/85">

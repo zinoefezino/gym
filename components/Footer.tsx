@@ -33,7 +33,7 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              className="font-display text-[1.7rem] uppercase leading-none tracking-[0.03em] text-offwhite"
+              className="font-display text-2xl font-extrabold leading-none tracking-tight sm:text-[1.7rem] text-offwhite"
             >
               Gym Fitness<span className="text-red">.</span>
             </Link>

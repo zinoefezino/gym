@@ -23,7 +23,7 @@ export default function FirstWeek() {
   return (
     <section className="border-t border-gray/15 bg-charcoal px-6 py-16 lg:px-10 lg:py-20">
       <div className="mx-auto max-w-7xl">
-        <h2 className="text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-4xl">
+        <h2 className="text-3xl leading-[1.08] tracking-tight text-offwhite sm:text-4xl">
           Your first week at Gym Fitness
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-offwhite/65">

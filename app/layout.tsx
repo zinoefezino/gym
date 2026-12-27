@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Archivo, Manrope } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PreviewBranding from "@/components/PreviewBranding";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
-// Anton is the display face for headings; Inter carries body copy.
-const anton = Anton({
-  variable: "--font-anton",
+// Archivo extra bold carries the headings; Manrope carries body copy.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["700", "800"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anton.variable} ${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-charcoal font-sans text-offwhite">
+    <html lang="en" className={`${archivo.variable} ${manrope.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col overflow-x-clip bg-charcoal font-sans text-offwhite">
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
         </noscript>

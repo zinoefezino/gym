@@ -35,7 +35,7 @@ export default function VisitInfo() {
   return (
     <section className="border-t border-gray/15 bg-charcoal px-6 py-16 lg:px-10">
       <div className="mx-auto max-w-7xl">
-        <h2 className="text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-4xl">
+        <h2 className="text-3xl leading-[1.08] tracking-tight text-offwhite sm:text-4xl">
           Visiting Gym Fitness in Effurun, Warri
         </h2>
         <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
