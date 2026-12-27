@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="relative flex min-h-[calc(100vh-5rem)] items-end overflow-hidden">
       <Image
         src="/hero3.avif"
-        alt="Gym floor with weight racks and open training space"
+        alt="Training floor with weight racks and open training space"
         fill
         priority
         className="object-cover"
@@ -19,8 +19,8 @@ export default function Hero() {
             Show up. Get stronger. Repeat.
           </h1>
           <p className="mt-6 max-w-lg text-lg text-offwhite/70">
-            Gym is built around real coaching, honest programming, and a floor
-            that pushes you further every single session.
+            Gym Fitness in Effurun, Warri — real coaching, 20 classes a week,
+            and your first session free. Membership from ₦25,000 a month.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -28,7 +28,7 @@ export default function Hero() {
               href="/contact"
               className="inline-flex h-12 items-center bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
             >
-              Book a free session
+              Book your free first session
             </Link>
             <Link
               href="/classes"

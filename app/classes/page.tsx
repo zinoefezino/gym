@@ -1,29 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { classes } from "@/lib/site";
 
-const classes = [
-  {
-    name: "Strength & Power",
-    time: "Mon, Wed, Fri · 6:00 am",
-    detail:
-      "Build durable strength with barbell work, smart progressions, and coaches who care about the rep in front of you.",
-    image: "/hero4.avif",
-  },
-  {
-    name: "Conditioning",
-    time: "Tue, Thu · 7:00 am",
-    detail:
-      "Intervals, carries, and engine work that make hard efforts feel more controlled each week.",
-    image: "/hero5.jpg",
-  },
-  {
-    name: "Mobility & Recovery",
-    time: "Sat · 9:00 am",
-    detail:
-      "Move better between hard sessions with guided mobility, breathing, and recovery work.",
-    image: "/hero2.jpg",
-  },
-];
+
 
 export default function ClassesPage() {
   return (
@@ -31,17 +10,18 @@ export default function ClassesPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:px-10 lg:py-28">
         <div>
           <h1 className="max-w-2xl text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-            Training that gives your week a shape.
+            Class timetable — mornings and after work
           </h1>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-offwhite/65">
-            Every class has a clear purpose, a thoughtful plan, and a coach on
-            the floor. Pick the work that meets you where you are.
+            Five class types and 20 sessions a week at Gym Fitness, Effurun,
+            Warri — before work, after work, and on weekends. Your first
+            session is free.
           </p>
           <Link
             href="/contact"
             className="mt-9 inline-flex h-12 items-center bg-red px-7 text-sm font-semibold transition-colors hover:bg-red-dim"
           >
-            Book your first class
+            Book your free first session
           </Link>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden">
@@ -60,14 +40,14 @@ export default function ClassesPage() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="max-w-xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
-              Choose the work that keeps you coming back.
+              Five class types, 20 sessions every week
             </h2>
             <p className="max-w-sm text-base leading-relaxed text-charcoal/60">
               Small groups, serious coaching, and room to train at your own
-              pace.
+              pace. Classes are included in quarterly and annual plans.
             </p>
           </div>
-          <div className="mt-14 grid gap-px bg-charcoal/15 md:grid-cols-3">
+          <div className="mt-14 grid gap-px bg-charcoal/15 md:grid-cols-2 lg:grid-cols-3">
             {classes.map((item) => (
               <article key={item.name} className="group bg-offwhite">
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -95,6 +75,19 @@ export default function ClassesPage() {
                 </div>
               </article>
             ))}
+            <article className="flex flex-col justify-center bg-red p-7 text-offwhite sm:p-9">
+              <h3 className="text-2xl font-bold">Not sure where to start?</h3>
+              <p className="mt-3 leading-relaxed text-offwhite/85">
+                Your first session is free. Tell us your goal and a coach will
+                put you in the right class.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-7 inline-flex h-11 w-fit items-center bg-offwhite px-5 text-sm font-bold text-charcoal transition-colors hover:bg-offwhite/85"
+              >
+                Book your free first session
+              </Link>
+            </article>
           </div>
         </div>
       </section>

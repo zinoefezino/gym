@@ -3,6 +3,7 @@ import { Bricolage_Grotesque } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PreviewBranding from "@/components/PreviewBranding";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -11,9 +12,9 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Gym Fitness",
+  title: "Gym Fitness — Gym in Effurun, Warri",
   description:
-    "Train with purpose. Classes, coaching, and a gym floor built for real progress.",
+    "Gym Fitness in Effurun, Warri. First session free, membership from ₦25,000 a month, 20 classes a week, open 5am to 11pm on weekdays.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );
