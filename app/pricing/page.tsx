@@ -25,7 +25,7 @@ export default function PricingPage() {
               <Reveal key={plan.name} delay={index * 80}>
                 <article
                   className={`card-lift relative flex h-full flex-col border border-offwhite/25 p-8 sm:border-0 sm:p-10 ${
-                  plan.featured ? "bg-red" : "bg-charcoal"
+                  plan.featured ? "z-10 bg-red" : "bg-charcoal"
                 }`}
               >
                 {plan.featured ? (
