@@ -98,10 +98,6 @@ export default function Reviews() {
               </div>
             </div>
           </Reveal>
-          <p className="mt-6 text-sm text-charcoal/50">
-            Sample reviews, replaced with your own members&apos; words when
-            your site is built.
-          </p>
         </div>
       </div>
     </section>

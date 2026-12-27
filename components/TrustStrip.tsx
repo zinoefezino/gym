@@ -3,7 +3,7 @@ import Reveal from "@/components/Reveal";
 // Clean, simple strip right after the hero. The four facts are tied
 // to the site: the class count matches the weekly timetable (20
 // sessions a week), and the hours, free first session and location
-// match the rest of the site. Sample labelled below.
+// match the rest of the site.
 const stats = [
   {
     value: "20 classes a week",
@@ -55,10 +55,6 @@ export default function TrustStrip() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center text-xs text-charcoal/45">
-          Sample details for this preview. Your gym&apos;s real classes,
-          hours and offers go here.
-        </p>
       </div>
     </section>
   );

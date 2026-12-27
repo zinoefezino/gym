@@ -5,7 +5,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import Reveal from "@/components/Reveal";
 
-// Final call to action over a full-bleed photo of the training floor.
+// Final call to action over a full-bleed photo of a coach on the
+// gym floor. This photo appears nowhere else on the site, so the
+// closing section never repeats the hero or a class or trainer shot.
 // The layout is deliberately asymmetric: the heading holds the left
 // side, the supporting copy and buttons sit low on the right, unlike
 // the centred hero. Only the photo animates (clip reveal); the words
@@ -16,11 +18,11 @@ export default function FinalCta() {
       <Reveal variant="image">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
           <Image
-            src="/hero5.jpg"
+            src="/img5.jpg"
             alt=""
             fill
             sizes="100vw"
-            className="object-cover object-[68%_center]"
+            className="object-cover object-[45%_center]"
           />
         </div>
       </Reveal>

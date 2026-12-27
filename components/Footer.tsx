@@ -21,9 +21,9 @@ const navLinks = [
 ];
 
 const socials = [
-  { href: "#", icon: InstagramIcon, label: "Instagram (sample link)" },
-  { href: "#", icon: NewTwitterIcon, label: "X (sample link)" },
-  { href: "#", icon: TiktokIcon, label: "TikTok (sample link)" },
+  { href: "#", icon: InstagramIcon, label: "Instagram" },
+  { href: "#", icon: NewTwitterIcon, label: "X" },
+  { href: "#", icon: TiktokIcon, label: "TikTok" },
 ];
 
 // Plain footer for the links, contact details and copyright line,
@@ -140,7 +140,17 @@ export default function Footer() {
             © {new Date().getFullYear()} Gym Fitness, Effurun, Warri. All
             rights reserved.
           </p>
-          <p>Sample website. Details shown are examples.</p>
+          <p>
+            Website by{" "}
+            <a
+              href="https://www.zeewebstudio.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-offwhite/80 underline decoration-offwhite/40 underline-offset-4 transition-colors hover:text-offwhite"
+            >
+              Zee Web Studio
+            </a>
+          </p>
         </div>
 
       </div>
@@ -153,11 +163,11 @@ export default function Footer() {
       <div className="relative overflow-hidden">
         <div className="absolute inset-0" aria-hidden="true">
           <Image
-            src="/hero2.jpg"
+            src="/img2.jpg"
             alt=""
             fill
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[center_28%]"
           />
         </div>
         <div
