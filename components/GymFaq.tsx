@@ -52,10 +52,6 @@ export default function GymFaq() {
             </Reveal>
           ))}
         </div>
-        <p className="mt-10 text-sm text-charcoal/50">
-          Sample questions and answers, replaced with your own when this
-          website is customised for your gym.
-        </p>
       </div>
     </section>
   );
