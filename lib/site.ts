@@ -25,21 +25,21 @@ export const WHATSAPP_URL = whatsappUrl(
 );
 
 // First session free for new members; the day pass is for visitors and
-// returning drop-ins. Stated the same way everywhere it appears.
+// returning drop ins. Stated the same way everywhere it appears.
 export const plans = [
   {
     name: "Day Pass",
     price: "₦3,000",
     period: "per day",
     description:
-      "For visitors and drop-ins. New members train their first session free.",
+      "For visitors and drop ins. New members train their first session free.",
     features: [
       "Full gym floor access",
       "One class included",
       "Locker room access",
     ],
     featured: false,
-    action: "Book on WhatsApp",
+    action: "Book a day pass",
   },
   {
     name: "Monthly",
@@ -52,7 +52,7 @@ export const plans = [
       "One guest pass a month",
     ],
     featured: true,
-    action: "Start on WhatsApp",
+    action: "Start this plan",
   },
   {
     name: "Quarterly",
@@ -62,10 +62,10 @@ export const plans = [
     features: [
       "Unlimited gym floor access",
       "Unlimited classes",
-      "Monthly coaching check-in",
+      "Monthly coaching check in",
     ],
     featured: false,
-    action: "Start on WhatsApp",
+    action: "Start this plan",
   },
   {
     name: "Annual",
@@ -75,16 +75,16 @@ export const plans = [
     features: [
       "Unlimited gym floor access",
       "Unlimited classes",
-      "Monthly coaching check-in",
+      "Monthly coaching check in",
       "Registration fee waived",
     ],
     featured: false,
-    action: "Start on WhatsApp",
+    action: "Start this plan",
   },
 ];
 
 export const pricingNotes = [
-  "One-time registration fee: ₦10,000 for new members (waived on the annual plan).",
+  "One time registration fee: ₦10,000 for new members (waived on the annual plan).",
   "Personal training: ₦10,000 per session, or ₦80,000 for 10 sessions.",
   "Pay by bank transfer or POS at the front desk. No card details needed online.",
 ];
@@ -114,7 +114,7 @@ export const classes = [
     time: "Mon, Wed, Fri · 5:30pm, Sat · 8:00am",
     sessions: [["Mon","5:30pm"],["Wed","5:30pm"],["Fri","5:30pm"],["Sat","8:00am"]],
     detail:
-      "Music-led cardio that burns serious calories and never feels like punishment. All levels welcome.",
+      "Music led cardio that burns serious calories and never feels like punishment. All levels welcome.",
     image: "/hero2.jpg",
   },
   {

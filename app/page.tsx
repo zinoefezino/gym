@@ -8,6 +8,8 @@ import PricingTeaser from "@/components/PricingTeaser";
 import FinalCta from "@/components/FinalCta";
 import Reviews from "@/components/Reviews";
 import VisitInfo from "@/components/VisitInfo";
+import FirstWeek from "@/components/FirstWeek";
+import GymFaq from "@/components/GymFaq";
 
 export default function Home() {
   return (
@@ -20,7 +22,9 @@ export default function Home() {
       <PricingTeaser />
       <FreeSession />
       <Reviews />
+      <FirstWeek />
       <VisitInfo />
+      <GymFaq />
       <FinalCta />
     </main>
   );

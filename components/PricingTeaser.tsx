@@ -17,7 +17,7 @@ export default function PricingTeaser() {
           <div className="flex flex-wrap items-end justify-between gap-6 lg:pb-1">
             <p className="max-w-md text-base leading-relaxed text-charcoal/65 lg:ml-auto lg:text-right">
               Your first session is free. After that, pick the plan that fits
-              your week — no hidden charges, pay by transfer or POS.
+              your week, no hidden charges, pay by transfer or POS.
             </p>
           </div>
         </div>

@@ -38,7 +38,7 @@ export default function Footer() {
               Gym Fitness<span className="text-red">.</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm text-gray">
-              Gym Fitness in Effurun, Warri — real coaching, honest
+              Gym Fitness in Effurun, Warri, real coaching, honest
               programming, and a floor that pushes you further every session.
             </p>
             <div className="mt-6 flex items-center gap-4">
@@ -114,19 +114,19 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <HugeiconsIcon
-                  icon={WhatsappIcon}
-                  size={18}
-                  strokeWidth={1.75}
-                  className="shrink-0 text-red"
-                />
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Chat with us on WhatsApp"
                   className="transition-colors hover:text-offwhite"
                 >
-                  Chat on WhatsApp
+                  <HugeiconsIcon
+                    icon={WhatsappIcon}
+                    size={20}
+                    strokeWidth={1.75}
+                    className="shrink-0 text-red"
+                  />
                 </a>
               </li>
             </ul>
@@ -138,7 +138,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Gym Fitness, Effurun, Warri. All
             rights reserved.
           </p>
-          <p>Sample website — details shown are examples.</p>
+          <p>Sample website. Details shown are examples.</p>
         </div>
       </div>
     </footer>

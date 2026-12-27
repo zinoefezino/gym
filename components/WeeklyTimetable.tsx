@@ -42,7 +42,7 @@ export default function WeeklyTimetable() {
             Your week at Gym Fitness
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-offwhite/65">
-            {weeklySessionCount} sessions a week — early mornings before work,
+            {weeklySessionCount} sessions a week, early mornings before work,
             evenings after it, and weekends too.
           </p>
         </div>
@@ -85,7 +85,7 @@ export default function WeeklyTimetable() {
         </div>
 
         <p className="mt-6 text-sm text-offwhite/55">
-          New here? Your first session is free — pick a class above and book
+          New here? Your first session is free, pick a class above and book
           it below.
         </p>
       </div>

@@ -26,7 +26,7 @@ const items = [
   {
     icon: FlashIcon,
     title: "Power backup",
-    lines: ["Generator and inverter backup, so training never stops mid-session."],
+    lines: ["Generator and inverter backup, so training never stops halfway through a session."],
   },
 ];
 

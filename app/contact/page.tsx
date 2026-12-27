@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import TrialForm from "@/components/TrialForm";
-import { SITE, WHATSAPP_URL } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 export default function ContactPage() {
   return (
@@ -28,15 +28,6 @@ export default function ContactPage() {
                 <p className="mt-2">
                   <a href={SITE.phoneHref} className="transition-colors hover:text-offwhite">
                     {SITE.phoneDisplay}
-                  </a>{" "}
-                  ·{" "}
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-offwhite"
-                  >
-                    Chat on WhatsApp
                   </a>
                 </p>
               </div>

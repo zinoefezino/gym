@@ -19,7 +19,7 @@ export default function Hero() {
             Show up. Get stronger. Repeat.
           </h1>
           <p className="mt-6 max-w-lg text-lg text-offwhite/70">
-            Gym Fitness in Effurun, Warri — real coaching, 20 classes a week,
+            Gym Fitness in Effurun, Warri, real coaching, 20 classes a week,
             and your first session free. Membership from ₦25,000 a month.
           </p>
 
