@@ -31,7 +31,7 @@ export default function FreeSession() {
     <section className="bg-charcoal px-6 py-24 lg:px-10">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <h2 className="max-w-md text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-5xl">
+          <h2 className="max-w-md text-3xl leading-[1.08] tracking-tight text-offwhite sm:text-5xl">
             Your first session is free
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-offwhite/65">

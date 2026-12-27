@@ -9,7 +9,7 @@ export default function PricingPage() {
   return (
     <main className="bg-offwhite text-charcoal">
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1fr_0.75fr] lg:items-end lg:px-10 lg:py-28">
-        <h1 className="max-w-3xl text-5xl leading-[1.05] tracking-[0.015em] sm:text-7xl">
+        <h1 className="max-w-3xl text-5xl leading-[1.05] tracking-tight sm:text-7xl">
           Membership plans and prices
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-charcoal/65 lg:justify-self-end">
@@ -41,8 +41,8 @@ export default function PricingPage() {
                 >
                   {plan.description}
                 </p>
-                <div className="mt-8 flex items-baseline gap-2">
-                  <span className="whitespace-nowrap text-4xl font-bold">{plan.price}</span>
+                <div className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="break-words text-4xl font-bold">{plan.price}</span>
                   <span
                     className={plan.featured ? "text-offwhite/80" : "text-gray"}
                   >

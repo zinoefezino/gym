@@ -37,7 +37,7 @@ export default function GymFaq() {
   return (
     <section className="bg-offwhite px-6 py-16 lg:px-10 lg:py-20">
       <div className="mx-auto max-w-7xl">
-        <h2 className="text-3xl leading-[1.08] tracking-[0.015em] text-charcoal sm:text-4xl">
+        <h2 className="text-3xl leading-[1.08] tracking-tight text-charcoal sm:text-4xl">
           Questions people ask before joining
         </h2>
         <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-2">

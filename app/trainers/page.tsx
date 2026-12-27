@@ -9,7 +9,7 @@ export default function TrainersPage() {
   return (
     <main className="bg-offwhite text-charcoal">
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:px-10 lg:py-28">
-        <h1 className="max-w-3xl text-5xl leading-[1.05] tracking-[0.015em] sm:text-7xl">
+        <h1 className="max-w-3xl text-5xl leading-[1.05] tracking-tight sm:text-7xl">
           Meet your coaches in Effurun, Warri
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-charcoal/65 lg:justify-self-end">

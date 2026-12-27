@@ -13,7 +13,7 @@ export default function TrainersTeaser() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 className="mt-4 max-w-2xl text-4xl leading-[1.05] tracking-[0.015em] text-charcoal sm:text-5xl">
+            <h2 className="mt-4 max-w-2xl text-4xl leading-[1.05] tracking-tight text-charcoal sm:text-5xl">
               You bring the goal. We bring the plan.
             </h2>
           </div>
@@ -39,7 +39,7 @@ export default function TrainersTeaser() {
               />
               <div className="absolute inset-0 bg-linear-to-t from-charcoal via-charcoal/45 to-transparent" />
               <div className="relative z-10">
-                <h3 className="font-display text-3xl uppercase leading-[1.05] tracking-[0.02em] text-offwhite sm:text-4xl">
+                <h3 className="font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-offwhite sm:text-4xl">
                   {trainer.name}
                 </h3>
                 <p className="mt-2 text-sm text-offwhite/70">{trainer.role}</p>

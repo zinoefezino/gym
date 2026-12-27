@@ -21,10 +21,10 @@ export default function Header() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
         <Link
           href="/"
-          className="flex items-center gap-2"
+          className="flex min-w-0 items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <span className="font-display text-[1.7rem] uppercase leading-none tracking-[0.03em] text-offwhite">
+          <span className="font-display text-2xl font-extrabold leading-none tracking-tight sm:text-[1.7rem] text-offwhite">
             Gym Fitness
             <span className="text-red">.</span>
           </span>
@@ -56,7 +56,7 @@ export default function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center text-offwhite lg:hidden"
+          className="flex h-11 w-11 shrink-0 items-center justify-center text-offwhite lg:hidden"
         >
           <HugeiconsIcon
             icon={open ? Cancel01Icon : Menu01Icon}

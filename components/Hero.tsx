@@ -15,7 +15,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-32 lg:px-10">
         <div className="max-w-2xl">
-          <h1 className="text-5xl leading-[1.05] tracking-[0.015em] text-offwhite sm:text-6xl lg:text-7xl">
+          <h1 className="text-5xl leading-[1.05] tracking-tight text-offwhite sm:text-6xl lg:text-7xl">
             Show up. Get stronger. Repeat.
           </h1>
           <p className="mt-6 max-w-lg text-lg text-offwhite/70">
