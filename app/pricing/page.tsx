@@ -28,10 +28,12 @@ export default function PricingPage() {
                   plan.featured ? "bg-red" : "bg-charcoal"
                 }`}
               >
-                {plan.featured && (
-                  <span className="absolute -top-3 left-8 bg-offwhite px-3 py-1 text-xs font-semibold uppercase tracking-wide text-charcoal">
+                {plan.featured ? (
+                  <span className="mb-5 inline-flex h-6 items-center self-start bg-offwhite px-3 text-xs font-semibold uppercase tracking-wide text-charcoal">
                     Most chosen
                   </span>
+                ) : (
+                  <span aria-hidden="true" className="mb-5 h-6" />
                 )}
                 <h2 className="text-[1.7rem] leading-[1.05]">{plan.name}</h2>
                 <p
