@@ -9,7 +9,7 @@ const testimonials = [
     name: "Oghenekaro M.",
     role: "Effurun · Member since 2024",
     quote:
-      "I have tried three other gyms around Warri and none of them had coaches who actually watched my form. Gym Fitness is different — down 9kg in five months.",
+      "I have tried three other gyms around Warri and none of them had coaches who actually watched my form. Gym Fitness is different, down 9kg in five months.",
   },
   {
     name: "Blessing A.",
@@ -96,7 +96,7 @@ export default function Reviews() {
             </div>
           </div>
           <p className="mt-6 text-sm text-charcoal/50">
-            Sample reviews — replaced with your own members&apos; words when
+            Sample reviews, replaced with your own members&apos; words when
             your site is built.
           </p>
         </div>

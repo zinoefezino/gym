@@ -13,7 +13,7 @@ export default function TrainersPage() {
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-charcoal/65 lg:justify-self-end">
           Good coaching is part programming, part attention. Our team meets you
-          where you are and keeps the next step clear. Sample coach profiles —
+          where you are and keeps the next step clear. Sample coach profiles,
           replaced with your real team when your site is built.
         </p>
       </section>

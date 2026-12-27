@@ -10,11 +10,11 @@ export default function ClassesPage() {
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:px-10 lg:py-28">
         <div>
           <h1 className="max-w-2xl text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-            Class timetable — mornings and after work
+            Class timetable, mornings and after work
           </h1>
           <p className="mt-8 max-w-lg text-lg leading-relaxed text-offwhite/65">
             Five class types and 20 sessions a week at Gym Fitness, Effurun,
-            Warri — before work, after work, and on weekends. Your first
+            Warri, before work, after work, and on weekends. Your first
             session is free.
           </p>
           <Link

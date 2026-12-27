@@ -12,7 +12,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Gym Fitness — Gym in Effurun, Warri",
+  title: "Gym Fitness | Gym in Effurun, Warri",
   description:
     "Gym Fitness in Effurun, Warri. First session free, membership from ₦25,000 a month, 20 classes a week, open 5am to 11pm on weekdays.",
 };

@@ -12,7 +12,7 @@ export default function ClassPreviews() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="max-w-md text-3xl font-bold leading-tight tracking-tight text-offwhite sm:text-4xl">
-            Classes in Effurun, Warri — mornings and after work
+            Classes in Effurun, Warri, mornings and after work
           </h2>
           <Link
             href="/classes"

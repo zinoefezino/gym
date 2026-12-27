@@ -10,7 +10,7 @@ export default function FinalCta() {
         </h2>
         <p className="mt-5 max-w-xl text-lg text-offwhite/85">
           Your first session is free at Gym Fitness, Effurun, Warri. Come see
-          the floor and meet a coach — day passes are ₦3,000 after that.
+          the floor and meet a coach, day passes are ₦3,000 after that.
         </p>
         <Link
           href="/contact"

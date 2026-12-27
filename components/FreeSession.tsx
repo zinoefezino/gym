@@ -35,7 +35,7 @@ export default function FreeSession() {
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-offwhite/65">
             No payment, no commitment. Tell us your goal and a coach will put
-            you in the right class — morning or evening, whichever suits your
+            you in the right class, morning or evening, whichever suits your
             day.
           </p>
         </div>
@@ -88,10 +88,10 @@ export default function FreeSession() {
             type="submit"
             className="mt-8 h-12 w-full bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim sm:w-auto"
           >
-            Book my free session on WhatsApp
+            Book my free session
           </button>
           <p className="mt-4 text-sm text-charcoal/55">
-            Opens WhatsApp with your details filled in — just press send.
+            Opens WhatsApp with your details filled in, just press send.
           </p>
         </form>
       </div>
