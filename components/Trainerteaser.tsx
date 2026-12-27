@@ -2,36 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
+import { trainers } from "@/lib/site";
 
-const trainers = [
-  {
-    name: "Marcus Reid",
-    role: "Strength & Conditioning",
-    image: "/img4.avif",
 
-    detail:
-      "Barbell strength, movement quality, and the steady work that makes big lifts feel inevitable.",
-    years: "12 yrs coaching",
-  },
-  {
-    name: "Dara Chen",
-    role: "Head Coach, Powerlifting",
-    image: "/img6.avif",
-
-    detail:
-      "Technical powerlifting sessions for athletes who want to train hard and lift with intent.",
-    years: "9 yrs coaching",
-  },
-  {
-    name: "Lucy Kent",
-    role: "Conditioning & Endurance",
-    image: "/img3.jpg",
-
-    detail:
-      "Conditioning that leaves you capable, not crushed, with progress you can actually feel.",
-    years: "7 yrs coaching",
-  },
-];
 
 export default function TrainersTeaser() {
   return (
@@ -85,7 +58,8 @@ export default function TrainersTeaser() {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-charcoal/15 pt-6">
           <p className="max-w-xl text-sm leading-relaxed text-charcoal/60">
             Every new member starts with a movement screen and a conversation,
-            not a sales pitch.
+            not a sales pitch. Sample coach profiles — replaced with your real
+            team when your site is built.
           </p>
           <Link
             href="/trainers"

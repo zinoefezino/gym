@@ -1,61 +1,25 @@
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { plans, pricingNotes, WHATSAPP_URL } from "@/lib/site";
 
-const plans = [
-  {
-    name: "Day Pass",
-    price: "$15",
-    period: "per day",
-    description: "For a first session, a focused lift, or a day in town.",
-    features: [
-      "Full gym floor access",
-      "Locker room access",
-      "One class credit",
-    ],
-  },
-  {
-    name: "Standard",
-    price: "$59",
-    period: "per month",
-    description: "For a reliable training rhythm with room to make progress.",
-    features: [
-      "Unlimited gym floor access",
-      "8 classes a month",
-      "One guest pass a month",
-    ],
-    featured: true,
-  },
-  {
-    name: "All Access",
-    price: "$99",
-    period: "per month",
-    description: "For people ready to make coaching part of the plan.",
-    features: [
-      "Unlimited gym floor access",
-      "Unlimited classes",
-      "Monthly coaching check-in",
-      "Priority class booking",
-    ],
-  },
-];
+
 
 export default function PricingPage() {
   return (
     <main className="bg-offwhite text-charcoal">
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1fr_0.75fr] lg:items-end lg:px-10 lg:py-28">
         <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-          Pick the commitment that makes showing up easier.
+          Membership plans and prices
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-charcoal/65 lg:justify-self-end">
-          Start with a single day or build training into your routine. There is
-          no complicated ladder to climb.
+          Gym Fitness, Effurun, Warri. Your first session is free, then pick
+          a day pass or a membership that fits your week. All prices in naira.
         </p>
       </section>
 
       <section className="bg-charcoal px-6 py-20 text-offwhite lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-px bg-offwhite/20 lg:grid-cols-3">
+          <div className="grid gap-px bg-offwhite/20 sm:grid-cols-2 xl:grid-cols-4">
             {plans.map((plan) => (
               <article
                 key={plan.name}
@@ -75,7 +39,7 @@ export default function PricingPage() {
                   {plan.description}
                 </p>
                 <div className="mt-8 flex items-baseline gap-2">
-                  <span className="text-5xl font-bold">{plan.price}</span>
+                  <span className="whitespace-nowrap text-4xl font-bold">{plan.price}</span>
                   <span
                     className={plan.featured ? "text-offwhite/80" : "text-gray"}
                   >
@@ -106,23 +70,26 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href="/contact"
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`mt-10 flex h-12 items-center justify-center text-sm font-semibold transition-colors ${
                     plan.featured
                       ? "bg-charcoal text-offwhite hover:bg-charcoal/80"
                       : "bg-offwhite text-charcoal hover:bg-offwhite/85"
                   }`}
                 >
-                  {plan.featured ? "Start your membership" : "Choose this plan"}
-                </Link>
+                  {plan.action}
+                </a>
               </article>
             ))}
           </div>
-          <p className="mt-8 max-w-xl text-sm leading-relaxed text-offwhite/55">
-            Every membership starts with a quick conversation so we can point
-            you toward the right place to begin.
-          </p>
+          <ul className="mt-8 space-y-2 text-sm leading-relaxed text-offwhite/55">
+            {pricingNotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </main>

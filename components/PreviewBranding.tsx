@@ -39,9 +39,9 @@ const CONFIG = {
   // The business name exactly as it appears on this site today.
   // Add variants if the site uses more than one form, e.g.
   // ["Forge Gym", "Forge"] — longest first.
-  originalNames: ["Gym Fitness", "Gym"],
+  originalNames: ["Gym Fitness"],
   // The city exactly as it appears on this site today ("" if none).
-  originalCity: "",
+  originalCity: "Warri",
   // This site's main accent colour today, as hex — the colour used for
   // buttons, highlights and accent headings. Elements using it switch
   // to the visitor's chosen colour in the preview.

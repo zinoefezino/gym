@@ -8,9 +8,9 @@ import {
 
 const stats = [
   { icon: UserGroupIcon, value: "500+", label: "Active members" },
-  { icon: Dumbbell01Icon, value: "20+", label: "Classes each week" },
+  { icon: Dumbbell01Icon, value: "20", label: "Classes each week" },
   { icon: Certificate01Icon, value: "100%", label: "Certified coaches" },
-  { icon: Clock01Icon, value: "5am to 11pm", label: "Open every day" },
+  { icon: Clock01Icon, value: "5am to 11pm", label: "Open weekdays in Effurun" },
 ];
 
 export default function TrustStrip() {

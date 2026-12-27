@@ -1,43 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import { trainers } from "@/lib/site";
 
-const trainers = [
-  {
-    name: "Marcus Reid",
-    role: "Strength & Conditioning",
-    detail:
-      "Barbell strength, movement quality, and the steady work that makes big lifts feel inevitable.",
-    years: "12 years coaching",
-    image: "/img4.avif",
-  },
-  {
-    name: "Dara Chen",
-    role: "Head Coach, Powerlifting",
-    detail:
-      "Technical powerlifting sessions for athletes who want to train hard and lift with intent.",
-    years: "9 years coaching",
-    image: "/img6.avif",
-  },
-  {
-    name: "Lucy Kent",
-    role: "Conditioning & Endurance",
-    detail:
-      "Conditioning that leaves you capable, not crushed, with progress you can actually feel.",
-    years: "7 years coaching",
-    image: "/img3.jpg",
-  },
-];
+
 
 export default function TrainersPage() {
   return (
     <main className="bg-offwhite text-charcoal">
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1fr_0.8fr] lg:items-end lg:px-10 lg:py-28">
         <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-          The people behind your best work.
+          Meet your coaches in Effurun, Warri
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-charcoal/65 lg:justify-self-end">
           Good coaching is part programming, part attention. Our team meets you
-          where you are and keeps the next step clear.
+          where you are and keeps the next step clear. Sample coach profiles —
+          replaced with your real team when your site is built.
         </p>
       </section>
 

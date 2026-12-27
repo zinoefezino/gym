@@ -1,11 +1,12 @@
 // components/Footer.tsx
 import Link from "next/link";
+import { SITE, WHATSAPP_URL } from "@/lib/site";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   InstagramIcon,
   NewTwitterIcon,
   TiktokIcon,
-  MailAtSign01Icon,
+  WhatsappIcon,
   Call02Icon,
   Location01Icon,
 } from "@hugeicons/core-free-icons";
@@ -19,9 +20,9 @@ const navLinks = [
 ];
 
 const socials = [
-  { href: "https://instagram.com", icon: InstagramIcon, label: "Instagram" },
-  { href: "https://twitter.com", icon: NewTwitterIcon, label: "X" },
-  { href: "https://tiktok.com", icon: TiktokIcon, label: "TikTok" },
+  { href: "#", icon: InstagramIcon, label: "Instagram (sample link)" },
+  { href: "#", icon: NewTwitterIcon, label: "X (sample link)" },
+  { href: "#", icon: TiktokIcon, label: "TikTok (sample link)" },
 ];
 
 export default function Footer() {
@@ -34,11 +35,11 @@ export default function Footer() {
               href="/"
               className="text-2xl font-bold tracking-tight text-offwhite"
             >
-              Gym<span className="text-red">.</span>
+              Gym Fitness<span className="text-red">.</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm text-gray">
-              A gym built around real coaching, honest programming, and a floor
-              that pushes you further every session.
+              Gym Fitness in Effurun, Warri — real coaching, honest
+              programming, and a floor that pushes you further every session.
             </p>
             <div className="mt-6 flex items-center gap-4">
               {socials.map((social) => (
@@ -81,8 +82,9 @@ export default function Footer() {
               Hours
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-offwhite/80">
-              <li>Monday to Friday: 5am to 11pm</li>
-              <li>Saturday and Sunday: 7am to 9pm</li>
+              <li>{SITE.hoursWeekday}</li>
+              <li>{SITE.hoursWeekend}</li>
+              <li>Free secure parking · Generator backup</li>
             </ul>
           </div>
 
@@ -98,7 +100,7 @@ export default function Footer() {
                   strokeWidth={1.75}
                   className="shrink-0 text-red"
                 />
-                123 Fitness Avenue
+                {SITE.address}
               </li>
               <li className="flex items-center gap-2">
                 <HugeiconsIcon
@@ -107,31 +109,36 @@ export default function Footer() {
                   strokeWidth={1.75}
                   className="shrink-0 text-red"
                 />
-                (000) 123 4567
+                <a href={SITE.phoneHref} className="transition-colors hover:text-offwhite">
+                  {SITE.phoneDisplay}
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <HugeiconsIcon
-                  icon={MailAtSign01Icon}
+                  icon={WhatsappIcon}
                   size={18}
                   strokeWidth={1.75}
                   className="shrink-0 text-red"
                 />
-                hello@gymfitness.com
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-offwhite"
+                >
+                  Chat on WhatsApp
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-gray/20 pt-8 text-sm text-gray sm:flex-row">
-          <p>© {new Date().getFullYear()} Gym Fitness. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/" className="transition-colors hover:text-offwhite">
-              Privacy Policy
-            </Link>
-            <Link href="/" className="transition-colors hover:text-offwhite">
-              Terms of Service
-            </Link>
-          </div>
+          <p>
+            © {new Date().getFullYear()} Gym Fitness, Effurun, Warri. All
+            rights reserved.
+          </p>
+          <p>Sample website — details shown are examples.</p>
         </div>
       </div>
     </footer>

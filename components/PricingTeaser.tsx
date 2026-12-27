@@ -1,49 +1,8 @@
-import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { plans, pricingNotes, WHATSAPP_URL } from "@/lib/site";
 
-const plans = [
-  {
-    name: "Day Pass",
-    price: "$15",
-    period: "per day",
-    description: "For your first session, a focused lift, or a day in town.",
-    features: [
-      "Full gym floor access",
-      "Locker room access",
-      "One class credit",
-    ],
-    featured: false,
-    action: "Book a day pass",
-  },
-  {
-    name: "Standard",
-    price: "$59",
-    period: "per month",
-    description: "For members who want a reliable place to train every week.",
-    features: [
-      "Unlimited gym floor access",
-      "8 classes a month",
-      "One guest pass a month",
-    ],
-    featured: true,
-    action: "Start your membership",
-  },
-  {
-    name: "All Access",
-    price: "$99",
-    period: "per month",
-    description: "For people ready to make coaching part of the plan.",
-    features: [
-      "Unlimited gym floor access",
-      "Unlimited classes",
-      "Monthly coaching check in",
-      "Priority class booking",
-    ],
-    featured: false,
-    action: "Train with coaching",
-  },
-];
+
 
 export default function PricingTeaser() {
   return (
@@ -52,18 +11,18 @@ export default function PricingTeaser() {
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
             <h2 className="mt-4 max-w-md text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-              A membership with a reason to show up.
+              Membership plans and prices in naira
             </h2>
           </div>
           <div className="flex flex-wrap items-end justify-between gap-6 lg:pb-1">
             <p className="max-w-md text-base leading-relaxed text-charcoal/65 lg:ml-auto lg:text-right">
-              Start with one session or make Gym part of your week. Choose the
-              level of support that will keep you coming back.
+              Your first session is free. After that, pick the plan that fits
+              your week — no hidden charges, pay by transfer or POS.
             </p>
           </div>
         </div>
 
-        <div className="mt-14 grid gap-px bg-charcoal/15 lg:grid-cols-3">
+        <div className="mt-14 grid gap-px bg-charcoal/15 sm:grid-cols-2 xl:grid-cols-4">
           {plans.map((plan) => (
             <div
               key={plan.name}
@@ -87,7 +46,7 @@ export default function PricingTeaser() {
                 {plan.description}
               </p>
               <div className="mt-4 flex items-baseline gap-2">
-                <span className="text-4xl font-bold">{plan.price}</span>
+                <span className="whitespace-nowrap text-4xl font-bold">{plan.price}</span>
                 <span
                   className={plan.featured ? "text-offwhite/80" : "text-gray"}
                 >
@@ -115,8 +74,10 @@ export default function PricingTeaser() {
                 ))}
               </ul>
 
-              <Link
-                href="/contact"
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`mt-8 flex h-12 items-center justify-center text-sm font-semibold transition-colors ${
                   plan.featured
                     ? "bg-charcoal text-offwhite hover:bg-charcoal/80"
@@ -124,10 +85,16 @@ export default function PricingTeaser() {
                 }`}
               >
                 {plan.action}
-              </Link>
+              </a>
             </div>
           ))}
         </div>
+
+        <ul className="mt-8 space-y-2 text-sm text-charcoal/60">
+          {pricingNotes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -6,22 +6,22 @@ import { QuoteUpIcon, StarIcon } from "@hugeicons/core-free-icons";
 
 const testimonials = [
   {
-    name: "Patrick Jane",
-    role: "Member since 2023",
+    name: "Oghenekaro M.",
+    role: "Effurun · Member since 2024",
     quote:
-      "I have tried three other gyms nearby and none of them had coaches who actually watched my form. Forge is different.",
+      "I have tried three other gyms around Warri and none of them had coaches who actually watched my form. Gym Fitness is different — down 9kg in five months.",
   },
   {
-    name: "Michael Torres",
-    role: "Member since 2022",
+    name: "Blessing A.",
+    role: "Uvwie · Member since 2023",
     quote:
-      "The classes are hard but never chaotic. Every session has a clear plan, and I have made more progress in four months than I did in two years alone.",
+      "The 5:30pm aerobics class fits my work schedule, and the generator means class never stops halfway. I have made more progress in four months than in two years alone.",
   },
   {
-    name: "Sarah Kim",
-    role: "Member since 2024",
+    name: "Chinedu O.",
+    role: "Warri · Member since 2025",
     quote:
-      "Booking classes takes ten seconds, the floor is never overcrowded, and the coaches remember your name. It feels like a real gym should.",
+      "I started with the free session, then the monthly plan. The floor is never overcrowded, the coaches remember your name, and parking inside the compound is easy.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function Reviews() {
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
         <div className="max-w-2xl">
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
-            What members are saying.
+            What members in Warri are saying
           </h2>
         </div>
 
@@ -95,6 +95,10 @@ export default function Reviews() {
               </div>
             </div>
           </div>
+          <p className="mt-6 text-sm text-charcoal/50">
+            Sample reviews — replaced with your own members&apos; words when
+            your site is built.
+          </p>
         </div>
       </div>
     </section>
