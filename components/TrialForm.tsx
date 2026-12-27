@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { whatsappUrl } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 const inputClass =
   "mt-2 h-12 w-full border-b border-charcoal/25 bg-transparent px-0 outline-none transition-colors focus:border-red";
@@ -30,11 +31,12 @@ export default function TrialForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-offwhite p-7 text-charcoal sm:p-10"
-    >
-      <h2 className="text-3xl font-bold">Book your free first session</h2>
+    <Reveal variant="scale">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-offwhite p-7 text-charcoal sm:p-10"
+      >
+      <h2 className="text-4xl leading-[1.08]">Book your free first session</h2>
       <p className="mt-3 max-w-lg leading-relaxed text-charcoal/60">
         Fill this in and it opens WhatsApp with your details ready to send. A
         coach replies with a time that suits you.
@@ -105,10 +107,11 @@ export default function TrialForm() {
       </label>
       <button
         type="submit"
-        className="mt-8 h-12 bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+        className="btn-punch mt-8 h-12 bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
       >
         Send via WhatsApp
       </button>
-    </form>
+      </form>
+    </Reveal>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { whatsappUrl } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 const inputClass =
   "mt-2 h-12 w-full border-b border-charcoal/25 bg-transparent px-0 outline-none transition-colors focus:border-red";
@@ -30,7 +31,7 @@ export default function FreeSession() {
     <section className="bg-charcoal px-6 py-24 lg:px-10">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <div>
-          <h2 className="max-w-md text-3xl font-bold leading-tight tracking-tight text-offwhite sm:text-5xl">
+          <h2 className="max-w-md text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-5xl">
             Your first session is free
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-offwhite/65">
@@ -40,10 +41,11 @@ export default function FreeSession() {
           </p>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          className="bg-offwhite p-7 text-charcoal sm:p-10"
-        >
+        <Reveal variant="scale">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-offwhite p-7 text-charcoal sm:p-10"
+          >
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="text-sm font-semibold">
               Name
@@ -86,14 +88,15 @@ export default function FreeSession() {
           </label>
           <button
             type="submit"
-            className="mt-8 h-12 w-full bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim sm:w-auto"
+            className="btn-punch mt-8 h-12 w-full bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim sm:w-auto"
           >
             Book my free session
           </button>
           <p className="mt-4 text-sm text-charcoal/55">
             Opens WhatsApp with your details filled in, just press send.
           </p>
-        </form>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

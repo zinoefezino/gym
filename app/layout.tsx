@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Anton, Inter } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PreviewBranding from "@/components/PreviewBranding";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Anton is the display face for headings; Inter carries body copy.
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -19,8 +28,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-charcoal text-offwhite">
+    <html lang="en" className={`${anton.variable} ${inter.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-charcoal font-sans text-offwhite">
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
+        </noscript>
         <PreviewBranding />
         <Header />
         {children}

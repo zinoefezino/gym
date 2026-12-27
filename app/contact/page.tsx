@@ -10,7 +10,7 @@ export default function ContactPage() {
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
         <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <div>
-            <h1 className="max-w-xl text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
+            <h1 className="max-w-xl text-5xl leading-[1.05] tracking-[0.015em] sm:text-7xl">
               Visit Gym Fitness in Effurun, Warri
             </h1>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-offwhite/65">

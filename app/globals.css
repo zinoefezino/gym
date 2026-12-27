@@ -15,11 +15,126 @@
   --color-red: var(--color-red);
   --color-red-dim: var(--color-red-dim);
   --color-gray: var(--color-gray);
-  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-anton);
 }
 
 body {
   background: var(--color-charcoal);
   color: var(--color-offwhite);
-  font-family: var(--font-bricolage), sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Display headings: Anton, uppercase. Anton ships in one weight, so
+   headings carry no font-bold (that would fake a heavier cut), and the
+   slight positive tracking keeps the condensed caps readable. Small
+   subheads (footer labels, FAQ questions, timetable days) stay Inter. */
+h1,
+h2 {
+  font-family: var(--font-anton), var(--font-inter), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+/* Motion: cards, images, containers and buttons only. Text and
+   headings never animate. Punchy gym feel: short, strong slide/scale
+   with a fast ease-out. Only opacity, transform and clip-path move,
+   so there is no layout shift. */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-up {
+  transform: translateY(40px) scale(0.98);
+}
+.reveal-scale {
+  transform: translateY(24px) scale(0.94);
+}
+.reveal-image {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(24px);
+}
+.reveal-image img {
+  transform: scale(1.15);
+  transition:
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.5s ease-out;
+  transition-delay: var(--reveal-delay, 0ms), 0ms;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+.reveal.is-visible img {
+  transform: scale(1);
+}
+/* After the entrance, drop the stagger delay so hovers feel instant. */
+.reveal-settled,
+.reveal-settled img {
+  transition-delay: 0ms;
+}
+.reveal-settled {
+  will-change: auto;
+}
+
+/* Hero photo settles from a slight zoom on load. The words stay put. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero-image {
+  animation: hero-zoom 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Buttons: quick lift on hover, press on click. */
+.btn-punch {
+  transition:
+    transform 0.18s ease-out,
+    background-color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    color 0.18s ease-out;
+}
+@media (hover: hover) {
+  .btn-punch:hover {
+    transform: translateY(-2px);
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.45);
+  }
+}
+.btn-punch:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-image img {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  .hero-image {
+    animation: none;
+  }
+  .btn-punch {
+    transition: none;
+  }
+  .btn-punch:hover,
+  .btn-punch:active,
+  .card-lift:hover {
+    transform: none;
+  }
 }

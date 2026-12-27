@@ -9,13 +9,13 @@ export default function Hero() {
         alt="Training floor with weight racks and open training space"
         fill
         priority
-        className="object-cover"
+        className="hero-image object-cover"
       />
       <div className="absolute inset-0 bg-linear-to-t from-charcoal via-charcoal/70 to-charcoal/20" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-32 lg:px-10">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-offwhite sm:text-5xl lg:text-6xl">
+          <h1 className="text-5xl leading-[1.05] tracking-[0.015em] text-offwhite sm:text-6xl lg:text-7xl">
             Show up. Get stronger. Repeat.
           </h1>
           <p className="mt-6 max-w-lg text-lg text-offwhite/70">
@@ -26,13 +26,13 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex h-12 items-center bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+              className="btn-punch inline-flex h-12 items-center bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
             >
               Book your free first session
             </Link>
             <Link
               href="/classes"
-              className="inline-flex h-12 items-center border border-offwhite/30 px-7 text-sm font-semibold text-offwhite transition-colors hover:border-offwhite"
+              className="btn-punch inline-flex h-12 items-center border border-offwhite/30 px-7 text-sm font-semibold text-offwhite transition-colors hover:border-offwhite"
             >
               See the classes
             </Link>
