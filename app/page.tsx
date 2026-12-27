@@ -1,6 +1,8 @@
 import Hero from "@/components/Hero";
 import TrustStrip from "@/components/TrustStrip";
 import ClassPreviews from "@/components/ClassPreviews";
+import WeeklyTimetable from "@/components/WeeklyTimetable";
+import FreeSession from "@/components/FreeSession";
 import TrainersTeaser from "@/components/Trainerteaser";
 import PricingTeaser from "@/components/PricingTeaser";
 import FinalCta from "@/components/FinalCta";
@@ -13,8 +15,10 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <ClassPreviews />
+      <WeeklyTimetable />
       <TrainersTeaser />
       <PricingTeaser />
+      <FreeSession />
       <Reviews />
       <VisitInfo />
       <FinalCta />
