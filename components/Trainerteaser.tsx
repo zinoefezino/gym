@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { trainers } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 
 
@@ -12,7 +13,7 @@ export default function TrainersTeaser() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 className="mt-4 max-w-2xl text-4xl font-bold leading-[0.98] tracking-tight text-charcoal sm:text-5xl">
+            <h2 className="mt-4 max-w-2xl text-4xl leading-[1.05] tracking-[0.015em] text-charcoal sm:text-5xl">
               You bring the goal. We bring the plan.
             </h2>
           </div>
@@ -23,10 +24,10 @@ export default function TrainersTeaser() {
         </div>
 
         <div className="mt-14 grid gap-0 md:grid-cols-3">
-          {trainers.map((trainer) => (
-            <Link
-              key={trainer.name}
-              href="/trainers"
+          {trainers.map((trainer, index) => (
+            <Reveal key={trainer.name} variant="image" delay={index * 90}>
+              <Link
+                href="/trainers"
               className="group relative flex min-h-[34rem] flex-col justify-end overflow-hidden bg-charcoal p-7 sm:p-10 after:absolute after:inset-y-0 after:right-0 after:w-16 after:bg-linear-to-r after:from-transparent after:to-charcoal/35 after:content-['']"
             >
               <Image
@@ -38,7 +39,7 @@ export default function TrainersTeaser() {
               />
               <div className="absolute inset-0 bg-linear-to-t from-charcoal via-charcoal/45 to-transparent" />
               <div className="relative z-10">
-                <h3 className="text-3xl font-bold text-offwhite sm:text-4xl">
+                <h3 className="font-display text-3xl uppercase leading-[1.05] tracking-[0.02em] text-offwhite sm:text-4xl">
                   {trainer.name}
                 </h3>
                 <p className="mt-2 text-sm text-offwhite/70">{trainer.role}</p>
@@ -49,9 +50,10 @@ export default function TrainersTeaser() {
                   <span className="border border-offwhite/25 px-3 py-2">
                     {trainer.years}
                   </span>
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </Reveal>
           ))}
         </div>
 

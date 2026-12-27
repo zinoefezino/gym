@@ -1,6 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon } from "@hugeicons/core-free-icons";
 import { plans, pricingNotes, WHATSAPP_URL } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 
 
@@ -8,7 +9,7 @@ export default function PricingPage() {
   return (
     <main className="bg-offwhite text-charcoal">
       <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1fr_0.75fr] lg:items-end lg:px-10 lg:py-28">
-        <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
+        <h1 className="max-w-3xl text-5xl leading-[1.05] tracking-[0.015em] sm:text-7xl">
           Membership plans and prices
         </h1>
         <p className="max-w-md text-lg leading-relaxed text-charcoal/65 lg:justify-self-end">
@@ -20,10 +21,10 @@ export default function PricingPage() {
       <section className="bg-charcoal px-6 py-20 text-offwhite lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-px bg-offwhite/20 sm:grid-cols-2 xl:grid-cols-4">
-            {plans.map((plan) => (
-              <article
-                key={plan.name}
-                className={`relative flex flex-col p-8 sm:p-10 ${
+            {plans.map((plan, index) => (
+              <Reveal key={plan.name} delay={index * 80}>
+                <article
+                  className={`card-lift relative flex h-full flex-col p-8 sm:p-10 ${
                   plan.featured ? "bg-red" : "bg-charcoal"
                 }`}
               >
@@ -32,7 +33,7 @@ export default function PricingPage() {
                     Most chosen
                   </span>
                 )}
-                <h2 className="text-2xl font-bold">{plan.name}</h2>
+                <h2 className="text-[1.7rem] leading-[1.05]">{plan.name}</h2>
                 <p
                   className={`mt-4 min-h-14 leading-relaxed ${plan.featured ? "text-offwhite/80" : "text-offwhite/60"}`}
                 >
@@ -74,15 +75,16 @@ export default function PricingPage() {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`mt-10 flex h-12 items-center justify-center text-sm font-semibold transition-colors ${
+                  className={`btn-punch mt-10 flex h-12 items-center justify-center text-sm font-semibold transition-colors ${
                     plan.featured
                       ? "bg-charcoal text-offwhite hover:bg-charcoal/80"
                       : "bg-offwhite text-charcoal hover:bg-offwhite/85"
                   }`}
                 >
-                  {plan.action}
-                </a>
-              </article>
+                    {plan.action}
+                  </a>
+                </article>
+              </Reveal>
             ))}
           </div>
           <ul className="mt-8 space-y-2 text-sm leading-relaxed text-offwhite/55">

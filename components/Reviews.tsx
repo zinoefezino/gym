@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { QuoteUpIcon, StarIcon } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/Reveal";
 
 const testimonials = [
   {
@@ -33,13 +34,14 @@ export default function Reviews() {
     <section className="bg-offwhite">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
         <div className="max-w-2xl">
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-charcoal sm:text-4xl">
+          <h2 className="mt-3 text-3xl tracking-[0.015em] text-charcoal sm:text-4xl">
             What members in Warri are saying
           </h2>
         </div>
 
         <div className="mt-14">
-          <div className="bg-charcoal p-8 ring-1 ring-gray/20 sm:p-10 lg:p-14">
+          <Reveal variant="scale">
+            <div className="bg-charcoal p-8 ring-1 ring-gray/20 sm:p-10 lg:p-14">
             <div className="flex items-start justify-between gap-6">
               <HugeiconsIcon
                 icon={QuoteUpIcon}
@@ -92,9 +94,10 @@ export default function Reviews() {
                     }`}
                   />
                 ))}
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
           <p className="mt-6 text-sm text-charcoal/50">
             Sample reviews, replaced with your own members&apos; words when
             your site is built.

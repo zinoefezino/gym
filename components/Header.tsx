@@ -24,7 +24,7 @@ export default function Header() {
           className="flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <span className="text-2xl font-bold tracking-tight text-offwhite">
+          <span className="font-display text-[1.7rem] uppercase leading-none tracking-[0.03em] text-offwhite">
             Gym Fitness
             <span className="text-red">.</span>
           </span>
@@ -45,7 +45,7 @@ export default function Header() {
         <div className="hidden lg:block">
           <Link
             href="/pricing"
-            className="inline-flex h-11 items-center bg-red px-6 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+            className="btn-punch inline-flex h-11 items-center bg-red px-6 text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
           >
             Join now
           </Link>
@@ -84,7 +84,7 @@ export default function Header() {
           <Link
             href="/pricing"
             onClick={() => setOpen(false)}
-            className="mt-6 flex h-12 w-full items-center justify-center bg-red text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
+            className="btn-punch mt-6 flex h-12 w-full items-center justify-center bg-red text-sm font-semibold text-offwhite transition-colors hover:bg-red-dim"
           >
             Join now
           </Link>

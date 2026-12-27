@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { classes, weekDays, weeklySessionCount } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 // Group every class session by day, earliest first. Built from the same
 // `sessions` data behind each class card, so the grid always adds up to
@@ -38,7 +39,7 @@ export default function WeeklyTimetable() {
     <section className="border-t border-offwhite/10 bg-charcoal px-6 py-24 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2 className="max-w-md text-3xl font-bold leading-tight tracking-tight text-offwhite sm:text-4xl">
+          <h2 className="max-w-md text-3xl leading-[1.08] tracking-[0.015em] text-offwhite sm:text-4xl">
             Your week at Gym Fitness
           </h2>
           <p className="max-w-sm text-base leading-relaxed text-offwhite/65">
@@ -48,13 +49,13 @@ export default function WeeklyTimetable() {
         </div>
 
         <div className="mt-12 grid gap-px bg-offwhite/15 sm:grid-cols-2 lg:grid-cols-7">
-          {schedule.map((day) => {
+          {schedule.map((day, index) => {
             const isToday = day.key === today;
             return (
-              <div
-                key={day.key}
-                className={`p-5 ${isToday ? "bg-red text-offwhite" : "bg-charcoal text-offwhite"}`}
-              >
+              <Reveal key={day.key} delay={index * 60}>
+                <div
+                  className={`h-full p-5 ${isToday ? "bg-red text-offwhite" : "bg-charcoal text-offwhite"}`}
+                >
                 <h3 className="flex items-center justify-between text-sm font-bold uppercase tracking-wide">
                   {day.label}
                   {isToday && (
@@ -78,8 +79,9 @@ export default function WeeklyTimetable() {
                       </p>
                     </li>
                   ))}
-                </ul>
-              </div>
+                  </ul>
+                </div>
+              </Reveal>
             );
           })}
         </div>

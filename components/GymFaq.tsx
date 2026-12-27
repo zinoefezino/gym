@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const faqs = [
   {
     question: "What happens when there is no light?",
@@ -35,17 +37,19 @@ export default function GymFaq() {
   return (
     <section className="bg-offwhite px-6 py-16 lg:px-10 lg:py-20">
       <div className="mx-auto max-w-7xl">
-        <h2 className="text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
+        <h2 className="text-3xl leading-[1.08] tracking-[0.015em] text-charcoal sm:text-4xl">
           Questions people ask before joining
         </h2>
         <div className="mt-10 grid gap-x-12 gap-y-8 lg:grid-cols-2">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="border-t border-charcoal/10 pt-6">
+          {faqs.map((faq, index) => (
+            <Reveal key={faq.question} delay={(index % 2) * 80}>
+              <div className="border-t border-charcoal/10 pt-6">
               <h3 className="font-bold text-charcoal">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-charcoal/65">
-                {faq.answer}
-              </p>
-            </div>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/65">
+                  {faq.answer}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
         <p className="mt-10 text-sm text-charcoal/50">

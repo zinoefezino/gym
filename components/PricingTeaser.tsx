@@ -1,6 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Tick02Icon } from "@hugeicons/core-free-icons";
 import { plans, pricingNotes, WHATSAPP_URL } from "@/lib/site";
+import Reveal from "@/components/Reveal";
 
 
 
@@ -10,7 +11,7 @@ export default function PricingTeaser() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <div>
-            <h2 className="mt-4 max-w-md text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+            <h2 className="mt-4 max-w-md text-3xl leading-[1.08] tracking-[0.015em] sm:text-5xl">
               Membership plans and prices in naira
             </h2>
           </div>
@@ -23,10 +24,10 @@ export default function PricingTeaser() {
         </div>
 
         <div className="mt-14 grid gap-px bg-charcoal/15 sm:grid-cols-2 xl:grid-cols-4">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`relative flex flex-col p-7 sm:p-9 ${
+          {plans.map((plan, index) => (
+            <Reveal key={plan.name} delay={index * 80}>
+              <div
+                className={`card-lift relative flex h-full flex-col p-7 sm:p-9 ${
                 plan.featured
                   ? "bg-red text-offwhite"
                   : "bg-offwhite text-charcoal"
@@ -37,7 +38,7 @@ export default function PricingTeaser() {
                   Most chosen
                 </span>
               )}
-              <h3 className="text-2xl font-bold">{plan.name}</h3>
+              <h3 className="font-display text-[1.7rem] uppercase leading-[1.05] tracking-[0.02em]">{plan.name}</h3>
               <p
                 className={`mt-3 min-h-12 text-sm leading-relaxed ${
                   plan.featured ? "text-offwhite/80" : "text-charcoal/60"
@@ -78,15 +79,16 @@ export default function PricingTeaser() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-8 flex h-12 items-center justify-center text-sm font-semibold transition-colors ${
+                className={`btn-punch mt-8 flex h-12 items-center justify-center text-sm font-semibold transition-colors ${
                   plan.featured
                     ? "bg-charcoal text-offwhite hover:bg-charcoal/80"
                     : "bg-offwhite text-charcoal hover:bg-offwhite/85"
                 }`}
               >
-                {plan.action}
-              </a>
-            </div>
+                  {plan.action}
+                </a>
+              </div>
+            </Reveal>
           ))}
         </div>
 
