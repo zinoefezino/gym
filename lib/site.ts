@@ -90,10 +90,13 @@ export const pricingNotes = [
 ];
 
 // Five class types, 20 sessions a week — the count the homepage claims.
+// `sessions` is the structured form of each `time` string; the weekly
+// timetable is built from it, so the grid and the claim cannot drift.
 export const classes = [
   {
     name: "Strength & Power",
     time: "Mon, Wed, Fri · 6:00am & 6:30pm",
+    sessions: [["Mon","6:00am"],["Mon","6:30pm"],["Wed","6:00am"],["Wed","6:30pm"],["Fri","6:00am"],["Fri","6:30pm"]],
     detail:
       "Build durable strength with barbell work, smart progressions, and coaches who care about the rep in front of you.",
     image: "/hero4.avif",
@@ -101,6 +104,7 @@ export const classes = [
   {
     name: "Conditioning",
     time: "Tue, Thu · 7:00am & 6:30pm",
+    sessions: [["Tue","7:00am"],["Tue","6:30pm"],["Thu","7:00am"],["Thu","6:30pm"]],
     detail:
       "Intervals, carries, and engine work that make hard efforts feel more controlled each week.",
     image: "/hero5.jpg",
@@ -108,6 +112,7 @@ export const classes = [
   {
     name: "Aerobics & Dance",
     time: "Mon, Wed, Fri · 5:30pm, Sat · 8:00am",
+    sessions: [["Mon","5:30pm"],["Wed","5:30pm"],["Fri","5:30pm"],["Sat","8:00am"]],
     detail:
       "Music-led cardio that burns serious calories and never feels like punishment. All levels welcome.",
     image: "/hero2.jpg",
@@ -115,6 +120,7 @@ export const classes = [
   {
     name: "Boxing Fitness",
     time: "Tue, Thu · 5:30pm, Sat · 10:00am",
+    sessions: [["Tue","5:30pm"],["Thu","5:30pm"],["Sat","10:00am"]],
     detail:
       "Bag work, footwork, and pad rounds for fitness and confidence. Gloves provided for your first sessions.",
     image: "/img1.jpg",
@@ -122,11 +128,31 @@ export const classes = [
   {
     name: "Mobility & Recovery",
     time: "Wed · 7:00pm, Sat · 9:00am, Sun · 4:00pm",
+    sessions: [["Wed","7:00pm"],["Sat","9:00am"],["Sun","4:00pm"]],
     detail:
       "Move better between hard sessions with guided mobility, breathing, and recovery work.",
     image: "/hero.jpg",
   },
 ];
+
+
+// Days in timetable order, with the short keys used in `sessions` above.
+export const weekDays = [
+  { key: "Mon", label: "Monday" },
+  { key: "Tue", label: "Tuesday" },
+  { key: "Wed", label: "Wednesday" },
+  { key: "Thu", label: "Thursday" },
+  { key: "Fri", label: "Friday" },
+  { key: "Sat", label: "Saturday" },
+  { key: "Sun", label: "Sunday" },
+] as const;
+
+// Total weekly sessions across all class types (20). Derived, not typed
+// twice, so the timetable heading always matches the schedule itself.
+export const weeklySessionCount = classes.reduce(
+  (total, item) => total + item.sessions.length,
+  0,
+);
 
 // Sample profiles: names and photos are placeholders, replaced with the
 // real coaching team when a gym's own site is built.
