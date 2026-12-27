@@ -20,21 +20,19 @@ export default function PricingPage() {
 
       <section className="bg-charcoal px-6 py-20 text-offwhite lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-px bg-offwhite/20 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-4 grid gap-x-px gap-y-8 sm:grid-cols-2 sm:gap-y-px sm:bg-offwhite/20 xl:grid-cols-4">
             {plans.map((plan, index) => (
               <Reveal key={plan.name} delay={index * 80}>
                 <article
-                  className={`card-lift relative flex h-full flex-col p-8 sm:p-10 ${
+                  className={`card-lift relative flex h-full flex-col border border-offwhite/25 p-8 sm:border-0 sm:p-10 ${
                   plan.featured ? "bg-red" : "bg-charcoal"
                 }`}
               >
                 {plan.featured ? (
-                  <span className="mb-5 inline-flex h-6 items-center self-start bg-offwhite px-3 text-xs font-semibold uppercase tracking-wide text-charcoal">
+                  <span className="absolute -top-3 left-1/2 z-10 inline-flex h-6 -translate-x-1/2 items-center whitespace-nowrap bg-offwhite px-3 text-xs font-semibold uppercase tracking-wide text-charcoal">
                     Most chosen
                   </span>
-                ) : (
-                  <span aria-hidden="true" className="mb-5 h-6" />
-                )}
+                ) : null}
                 <h2 className="text-[1.7rem] leading-[1.05]">{plan.name}</h2>
                 <p
                   className={`mt-4 min-h-14 leading-relaxed ${plan.featured ? "text-offwhite/80" : "text-offwhite/60"}`}

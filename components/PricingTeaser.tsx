@@ -23,23 +23,21 @@ export default function PricingTeaser() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-px bg-charcoal/15 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-16 grid gap-x-px gap-y-8 sm:grid-cols-2 sm:gap-y-px sm:bg-charcoal/15 xl:grid-cols-4">
           {plans.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 80}>
               <div
-                className={`card-lift relative flex h-full flex-col p-7 sm:p-9 ${
+                className={`card-lift relative flex h-full flex-col border border-charcoal/20 p-7 sm:border-0 sm:p-9 ${
                 plan.featured
                   ? "bg-red text-offwhite"
                   : "bg-offwhite text-charcoal"
               }`}
             >
               {plan.featured ? (
-                <span className="mb-5 inline-flex h-6 items-center self-start bg-charcoal px-3 text-xs font-semibold uppercase tracking-wide text-offwhite">
+                <span className="absolute -top-3 left-1/2 z-10 inline-flex h-6 -translate-x-1/2 items-center whitespace-nowrap bg-charcoal px-3 text-xs font-semibold uppercase tracking-wide text-offwhite">
                   Most chosen
                 </span>
-              ) : (
-                <span aria-hidden="true" className="mb-5 h-6" />
-              )}
+              ) : null}
               <h3 className="font-display text-[1.7rem] font-extrabold leading-[1.05] tracking-tight">{plan.name}</h3>
               <p
                 className={`mt-3 min-h-12 text-sm leading-relaxed ${
