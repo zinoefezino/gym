@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { Tick02Icon, WhatsappIcon } from "@hugeicons/core-free-icons";
 import { plans, pricingNotes, WHATSAPP_URL } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 
@@ -79,13 +79,14 @@ export default function PricingTeaser() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn-punch mt-8 flex h-12 items-center justify-center rounded-xl border-2 text-sm font-semibold transition-colors ${
+                className={`btn-punch mt-8 flex h-12 items-center justify-center gap-2 rounded-xl border-2 text-sm font-semibold transition-colors ${
                   plan.featured
                     ? "border-charcoal bg-charcoal text-offwhite hover:border-charcoal/80 hover:bg-charcoal/80"
-                    : "border-offwhite bg-offwhite text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-offwhite"
+                    : "border-charcoal bg-transparent text-charcoal hover:border-red"
                 }`}
               >
                   {plan.action}
+                  <HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={1.75} className="shrink-0 text-red" />
                 </a>
               </div>
             </Reveal>

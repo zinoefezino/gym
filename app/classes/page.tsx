@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { classes } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 
@@ -72,9 +74,10 @@ export default function ClassesPage() {
                   </p>
                   <Link
                     href="/contact"
-                    className="btn-punch mt-7 inline-flex h-11 items-center rounded-xl border-2 border-charcoal bg-charcoal px-5 text-sm font-bold text-offwhite transition-colors hover:border-red hover:bg-red"
+                    className="btn-punch mt-7 inline-flex h-11 items-center gap-2 rounded-xl border-2 border-charcoal bg-transparent px-5 text-sm font-bold text-charcoal transition-colors hover:border-red"
                   >
                       Reserve a spot
+                      <HugeiconsIcon icon={ArrowRight02Icon} size={17} strokeWidth={2} className="shrink-0 text-red" />
                     </Link>
                   </div>
                 </article>
@@ -89,9 +92,10 @@ export default function ClassesPage() {
               </p>
               <Link
                 href="/contact"
-                className="btn-punch mt-7 inline-flex h-11 w-fit items-center rounded-xl border-2 border-offwhite bg-offwhite px-5 text-sm font-bold text-charcoal transition-colors hover:bg-offwhite/85"
+                className="btn-punch mt-7 inline-flex h-11 w-fit items-center gap-2 rounded-xl border-2 border-offwhite bg-offwhite px-5 text-sm font-bold text-charcoal transition-colors hover:border-offwhite/85 hover:bg-offwhite/85"
               >
                   Book your free first session
+                  <HugeiconsIcon icon={ArrowRight02Icon} size={17} strokeWidth={2} className="shrink-0 text-red" />
                 </Link>
               </article>
             </Reveal>
