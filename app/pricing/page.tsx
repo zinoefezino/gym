@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Tick02Icon, WhatsappIcon } from "@hugeicons/core-free-icons";
+import { Tick02Icon } from "@hugeicons/core-free-icons";
 import { plans, pricingNotes, WHATSAPP_URL } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 
@@ -82,7 +82,6 @@ export default function PricingPage() {
                   }`}
                 >
                     {plan.action}
-                    <HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={1.75} className="shrink-0 text-red" />
                   </a>
                 </article>
               </Reveal>

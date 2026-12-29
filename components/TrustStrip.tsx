@@ -1,23 +1,32 @@
+import {
+  Clock01Icon,
+  Dumbbell01Icon,
+  GiftIcon,
+  Location01Icon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Reveal from "@/components/Reveal";
 
-// Clean, simple strip right after the hero. The four facts are tied
-// to the site: the class count matches the weekly timetable (20
-// sessions a week), and the hours, free first session and location
-// match the rest of the site.
+// Four key facts as cards right after the hero. Stacked one per row
+// on mobile so each fact is easy to read, four across on desktop.
 const stats = [
   {
+    icon: Dumbbell01Icon,
     value: "20 classes a week",
     label: "Morning and evening sessions",
   },
   {
+    icon: Clock01Icon,
     value: "5am to 11pm",
     label: "Monday to Friday",
   },
   {
+    icon: GiftIcon,
     value: "Free first session",
     label: "For every new member",
   },
   {
+    icon: Location01Icon,
     value: "Effurun, Warri",
     label: "On Refinery Road",
   },
@@ -27,29 +36,20 @@ export default function TrustStrip() {
   return (
     <section className="border-b border-charcoal/10 bg-offwhite text-charcoal">
       <div className="mx-auto max-w-7xl px-6 py-10 lg:px-10 lg:py-12">
-        {/* Divider lines demarcate the four stats: a cross between the
-            two columns and two rows on mobile, vertical lines between
-            the four columns on desktop. Padding lives inside each cell
-            so the lines meet cleanly. */}
-        <div className="grid grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={index * 80}>
-              <div
-                className={`h-full min-w-0 border-charcoal/30 px-5 text-center lg:px-8 ${
-                  index % 2 === 0
-                    ? "border-r"
-                    : ""
-                } ${
-                  index < 2
-                    ? "border-b pb-6 lg:border-b-0 lg:pb-0"
-                    : "pt-6 lg:pt-0"
-                } ${index === 1 ? "lg:border-r" : ""}`}
-              >
-                <div className="break-words font-display text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
-                  {stat.value}
-                </div>
-                <div className="mt-1 text-sm leading-relaxed text-charcoal/60">
-                  {stat.label}
+              <div className="flex h-full items-center gap-4 rounded-3xl bg-charcoal p-6 text-offwhite lg:flex-col lg:items-start lg:p-7">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-red text-offwhite">
+                  <HugeiconsIcon icon={stat.icon} size={24} strokeWidth={1.75} />
+                </span>
+                <div className="min-w-0">
+                  <div className="break-words font-display text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
+                    {stat.value}
+                  </div>
+                  <div className="mt-1 text-sm leading-relaxed text-offwhite/60">
+                    {stat.label}
+                  </div>
                 </div>
               </div>
             </Reveal>
