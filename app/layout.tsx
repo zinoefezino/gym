@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Archivo, Manrope } from "next/font/google";
+import { Anton, Manrope } from "next/font/google";
 import Header from "@/components/Header";
 import SampleBar from "@/components/SampleBar";
 import Footer from "@/components/Footer";
 import PreviewBranding from "@/components/PreviewBranding";
-import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
 
-// Archivo extra bold carries the headings; Manrope carries body copy.
-const archivo = Archivo({
-  variable: "--font-archivo",
+// Anton condensed heavy carries the headings, strong gym poster feel;
+// Manrope carries body copy so paragraphs stay readable.
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
-  weight: ["700", "800"],
+  weight: "400",
   display: "swap",
 });
 
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${manrope.variable} h-full antialiased`}>
+    <html lang="en" className={`${anton.variable} ${manrope.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col overflow-x-clip bg-charcoal font-sans text-offwhite">
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important;clip-path:none!important}`}</style>
@@ -39,7 +39,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
-        <WhatsAppButton />
       </body>
     </html>
   );
