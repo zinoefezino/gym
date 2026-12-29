@@ -21,9 +21,9 @@ const navLinks = [
 ];
 
 const socials = [
-  { href: "#", icon: InstagramIcon, label: "Instagram (sample link)" },
-  { href: "#", icon: NewTwitterIcon, label: "X (sample link)" },
-  { href: "#", icon: TiktokIcon, label: "TikTok (sample link)" },
+  { href: "#", icon: InstagramIcon, label: "Instagram" },
+  { href: "#", icon: NewTwitterIcon, label: "X" },
+  { href: "#", icon: TiktokIcon, label: "TikTok" },
 ];
 
 // Plain footer for the links, contact details and copyright line,

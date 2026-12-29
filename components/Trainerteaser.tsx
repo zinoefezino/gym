@@ -60,8 +60,8 @@ export default function TrainersTeaser() {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-charcoal/15 pt-6">
           <p className="max-w-xl text-sm leading-relaxed text-charcoal/60">
             Every new member starts with a movement screen and a conversation,
-            not a sales pitch. Sample coach profiles, replaced with your real
-            team when your site is built.
+            not a sales pitch. Your coach learns your goal, your schedule and
+            how you move before your first programme.
           </p>
           <Link
             href="/trainers"

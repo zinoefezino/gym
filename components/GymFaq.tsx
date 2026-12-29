@@ -53,8 +53,8 @@ export default function GymFaq() {
           ))}
         </div>
         <p className="mt-10 text-sm text-charcoal/50">
-          Sample questions and answers, replaced with your own when this
-          website is customised for your gym.
+          Still have a question? Ask at the front desk or message us and we
+          will point you to the right class.
         </p>
       </div>
     </section>
