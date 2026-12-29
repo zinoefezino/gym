@@ -109,7 +109,7 @@ export default function TrialForm() {
         type="submit"
         className="btn-punch mt-8 h-12 rounded-xl border-2 border-red bg-red px-7 text-sm font-semibold text-offwhite transition-colors hover:border-red-dim hover:bg-red-dim"
       >
-        Send via WhatsApp
+        Send
       </button>
       </form>
     </Reveal>
