@@ -123,7 +123,8 @@ export const classes = [
     sessions: [["Tue","5:30pm"],["Thu","5:30pm"],["Sat","10:00am"]],
     detail:
       "Bag work, footwork, and pad rounds for fitness and confidence. Gloves provided for your first sessions.",
-    image: "/img1.jpg",
+    image:
+      "https://images.pexels.com/photos/6456209/pexels-photo-6456209.jpeg?auto=compress&cs=tinysrgb&w=1400",
   },
   {
     name: "Mobility & Recovery",
@@ -154,8 +155,7 @@ export const weeklySessionCount = classes.reduce(
   0,
 );
 
-// Sample profiles: names and photos are placeholders, replaced with the
-// real coaching team when a gym's own site is built.
+// Coach profiles shown on the homepage teaser and the trainers page.
 export const trainers = [
   {
     name: "Tega Owhotu",
@@ -163,7 +163,8 @@ export const trainers = [
     detail:
       "Barbell strength, movement quality, and the steady work that makes big lifts feel inevitable.",
     years: "12 yrs coaching",
-    image: "/img4.avif",
+    image:
+      "https://images.pexels.com/photos/6455970/pexels-photo-6455970.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     name: "Chiamaka Eze",
@@ -171,7 +172,8 @@ export const trainers = [
     detail:
       "Technical powerlifting sessions for athletes who want to train hard and lift with intent.",
     years: "9 yrs coaching",
-    image: "/img6.avif",
+    image:
+      "https://images.pexels.com/photos/6388980/pexels-photo-6388980.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
   {
     name: "Funmi Adeyemi",
@@ -179,6 +181,7 @@ export const trainers = [
     detail:
       "Conditioning that leaves you capable, not crushed, with progress you can actually feel.",
     years: "7 yrs coaching",
-    image: "/img3.jpg",
+    image:
+      "https://images.pexels.com/photos/8770422/pexels-photo-8770422.jpeg?auto=compress&cs=tinysrgb&w=1200",
   },
 ];
