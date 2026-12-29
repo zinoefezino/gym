@@ -148,8 +148,7 @@ export default function Footer() {
       {/* Bottom strip only: photo background under the huge name,
           below the copyright line. Sized with vw so the name spans
           the container at every width without overflowing it, 360px
-          phones included. Extra bottom padding on mobile keeps the
-          floating WhatsApp button off the name. */}
+          phones included. */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0" aria-hidden="true">
           <Image
@@ -168,7 +167,7 @@ export default function Footer() {
           className="pointer-events-none absolute inset-0 bg-linear-to-t from-charcoal/85 via-charcoal/30 to-charcoal/85"
           aria-hidden="true"
         />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 pb-24 pt-10 lg:px-10 lg:pb-12 lg:pt-14">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 pb-10 pt-10 lg:px-10 lg:pb-12 lg:pt-14">
           <div
             aria-hidden="true"
             className="select-none whitespace-nowrap text-center font-display text-[clamp(2.6rem,10.8vw,10rem)] font-extrabold leading-[0.95] tracking-tight text-offwhite"

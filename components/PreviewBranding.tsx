@@ -168,7 +168,7 @@ const HELPER_CSS = `
 const FONT_LINK_ID = "zee-preview-font";
 const FONT_STYLE_ID = "zee-preview-font-override";
 // This site's fonts come from next/font variables on <html>
-// (--font-archivo for headings / .font-display, --font-manrope for
+// (--font-anton for headings / .font-display, --font-manrope for
 // body / .font-sans, wired up in app/layout.tsx + app/globals.css).
 // Overriding those variables inline on <html> beats the next/font
 // classes, and the injected rules below cover elements that set a
@@ -190,7 +190,7 @@ function applyFont(font: string) {
     style?.remove();
     for (const name of [
       "--preview-font",
-      "--font-archivo",
+      "--font-anton",
       "--font-manrope",
       "--font-sans",
       "--font-display",
@@ -220,7 +220,7 @@ function applyFont(font: string) {
     document.head.appendChild(next);
   }
   root.style.setProperty("--preview-font", stack);
-  root.style.setProperty("--font-archivo", stack);
+  root.style.setProperty("--font-anton", stack);
   root.style.setProperty("--font-manrope", stack);
   root.style.setProperty("--font-sans", stack);
   root.style.setProperty("--font-display", stack);

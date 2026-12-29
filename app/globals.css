@@ -16,7 +16,7 @@
   --color-red-dim: var(--color-red-dim);
   --color-gray: var(--color-gray);
   --font-sans: var(--font-manrope);
-  --font-display: var(--font-archivo);
+  --font-display: var(--font-anton);
 }
 
 /* Nothing shakes sideways on mobile: clip any stray horizontal
@@ -44,15 +44,17 @@ svg {
   min-width: 0;
 }
 
-/* Display headings: Archivo extra bold, normal case so nothing
-   shouts, tight tracking. Small subheads (footer labels, FAQ
-   questions, timetable days) stay Manrope. Long words wrap instead
-   of pushing past the edge of a phone screen. */
+/* Display headings: Anton, condensed and heavy, uppercase gym
+   poster style. Small subheads (footer labels, FAQ questions,
+   timetable days) stay Manrope. Long words wrap instead of
+   pushing past the edge of a phone screen. */
 h1,
-h2 {
-  font-family: var(--font-archivo), var(--font-manrope), sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+h2,
+.font-display {
+  font-family: var(--font-anton), var(--font-manrope), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   overflow-wrap: break-word;
 }
 
