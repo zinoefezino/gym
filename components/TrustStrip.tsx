@@ -69,9 +69,6 @@ export default function TrustStrip() {
                       strokeWidth={1.75}
                     />
                   </span>
-                  <span className="font-display text-lg opacity-35">
-                    0{index + 1}
-                  </span>
                 </div>
                 <div className="mt-10 min-w-0">
                   <div className="break-words font-display text-3xl leading-[1.02]">
