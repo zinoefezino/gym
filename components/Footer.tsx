@@ -11,6 +11,7 @@ import {
   Call02Icon,
   Location01Icon,
 } from "@hugeicons/core-free-icons";
+import CurrentYear from "./CurrentYear";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -137,7 +138,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-offwhite/20 pt-7 text-sm text-offwhite/60 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Gym Fitness, Effurun, Warri. All
+            © <CurrentYear /> Gym Fitness, Effurun, Warri. All
             rights reserved.
           </p>
           <p>Sample website. Details shown are examples.</p>
